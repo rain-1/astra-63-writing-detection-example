@@ -1,0 +1,492 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact sheets and working plots</title><style>*{box-sizing:border-box}
+:root{--accent:#096f66;--ink:#282330;--purple:#7d2e62;--rule:#d9d7d2;--mint:#e6f2ef;--paper:#fdfbf6;--mono:ui-monospace,'DejaVu Sans Mono',monospace;--sans:'DejaVu Sans',sans-serif}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.64 Georgia,'DejaVu Serif',serif}
+main{width:min(95%,1060px);margin:0 auto;padding:64px 0 100px}
+main>p,main>h1,main>h2,main>h3,main>nav,main>header,main>pre,main>audio,main>div,main>hr{max-width:775px;margin:1em auto}
+h1,h2,h3{line-height:1.14;font-weight:600;letter-spacing:-.036em}
+main>h1{font-size:clamp(2.2em,6.1vw,4.2em);margin-top:.26em;margin-bottom:.2em;line-height:1.02}
+main>h2{font-size:clamp(1.6em,4vw,2.2em);padding-top:1em;border-top:1px solid var(--rule);margin:1.85em auto .65em}
+main>h3{font-size:1.32em;line-height:1.3;margin:1.65em auto .45em}
+a{color:var(--accent);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{color:var(--purple)}
+strong{color:#60224b}
+header,nav,.kicker,#replay,small,table,figcaption,footer,main>p:has(>a:nth-child(3)){font:14px/1.62 var(--sans)}
+header,.kicker{color:var(--purple);font-weight:bold;text-transform:uppercase;letter-spacing:.14em;font-size:12px}
+header{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+nav{display:flex;gap:7px 18px;flex-wrap:wrap;border-block:1px solid var(--rule);padding:.85em 0}
+main>h1+p{font-size:1.16em;color:#655268;margin-top:1em}
+main>p:has(>img:only-child),main>p:has(>a:only-child>img){max-width:none;text-align:center;line-height:0;margin:1.65em auto .65em}
+img{max-width:100%;height:auto;vertical-align:middle}
+a:has(img){cursor:zoom-in}
+main>p:has(img)+p:has(em:only-child){font:14px/1.55 var(--sans);color:#585261;margin:1em auto 2em}
+main>p:has(img)+p em{font-style:normal}
+table{margin:1.25em auto 1.8em;max-width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+table:has(img){table-layout:fixed;width:100%}
+td,th{padding:.5em .7em;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+table:has(img) td,table:has(img) th{border:0;text-align:center;vertical-align:middle;padding:.35em}
+table:has(img) img{width:100%}
+th{font-weight:bold;color:var(--purple)}
+td:first-child{font-weight:600}
+code,pre{font-family:var(--mono);font-size:.84em}
+p code,td code{background:#eee9ed;padding:.11em .25em;border-radius:.16em;overflow-wrap:anywhere}
+pre{padding:1.3em;background:#282335;color:#f5efe9;overflow-x:auto;line-height:1.55;border-radius:6px}
+pre code{font-size:1em}
+footer{text-align:center;padding-top:36px;color:#605968}
+#replay{margin:35px auto;padding:27px 32px;width:min(96%,920px);border:1px solid #c8d9d3;border-radius:14px;background:white;scroll-margin-top:20px}
+#replay h2{font:600 32px/1.17 Georgia,'DejaVu Serif',serif;margin:6px 0 10px}
+#replay p{margin-top:5px;max-width:710px}
+button,select{border:1px solid #c6d6d0;background:#fff;padding:6px 12px;border-radius:6px;font:inherit;color:#144b47;cursor:pointer}
+button:hover:enabled,select:hover{background:var(--mint)}
+button:disabled{color:#adb9b6;cursor:default}
+#choices>div,.settings,.frames,.actions,.legend{display:flex;align-items:center;gap:.45em;flex-wrap:wrap}
+#choices>div{margin:.4em 0}
+#choices span{width:58px;font-weight:650}
+#choices button{font:700 20px Georgia,serif;width:44px;padding:5px 0}
+button[aria-pressed=true],button[aria-pressed=true]:hover:enabled,#run{background:var(--accent);border-color:var(--accent);color:#fff}
+#run:hover:enabled{background:#064d46}
+.settings,.legend{justify-content:space-between;margin:1em 0 .5em}
+select{margin-left:5px}
+#limits,output,#stats{font-size:13px;font-variant-numeric:tabular-nums}
+.stage{display:grid;grid-template-columns:1fr 1fr;overflow:hidden;border:1px solid var(--rule);border-radius:8px;background:#faf9f4}
+.source{position:relative;overflow:hidden;background:#23232a}
+.source video,.source svg{width:100%;position:absolute;bottom:0;left:0;display:block}
+.source video{height:auto}
+#unavailable{position:absolute;inset:0;background:#23232a;color:white;padding:12%;font-size:.83em}
+#path{width:100%;display:block}
+.legend,small{font-size:12.5px;color:#655f68}
+.legend{margin-top:4px}
+#stats{margin:.8em 0;text-align:center;color:#245552}
+.frames input{flex:1;min-width:50px;accent-color:var(--accent)}
+.actions{margin:.9em 0}
+.actions output{margin-left:auto}
+main>audio{width:100%;display:block}
+@media(max-width:650px){
+body{font-size:16px}main{padding:28px 0 50px;width:92%}
+table{font-size:12px;overflow-wrap:anywhere}td,th{padding:.42em}
+table:has(img) td,table:has(img) th{padding:3px}
+#replay{width:100%;padding:15px 10px}#replay h2{font-size:23px}
+#choices button{width:31px;font-size:18px}#choices span{width:40px;font-size:11px}
+#choices>div,.actions{gap:4px}#replay button,#replay select{font-size:12px}
+.actions output{width:100%;margin-top:6px}
+#stats,#limits,.legend{font-size:11px}
+header{font-size:10px}pre{font-size:.75em}
+}
+@media print{#replay,nav,header,audio{display:none}main{padding:0}body{font-size:12pt}img{max-height:80vh;object-fit:contain}h2,h3{break-after:avoid}tr,pre{break-inside:avoid}pre{white-space:pre-wrap;color:black}}
+</style></head><body><main id="top"><header>Handwriting study · contact sheets <a href="gallery.md">Markdown source</a></header>
+<h1>Contact sheets and working plots</h1>
+<p><a href="../report.html">Back to the report</a> · <a href="../report.html#replay">Interactive edition</a> · <a href="notebook.jpg">Full-size photograph</a></p>
+<p>Select any picture to see the original file. Frames count from zero in the video.</p>
+<h2 id="the-edge-of-the-notebook">The edge of the notebook</h2>
+<p>The last four samples are consecutive frames. I checked them for a glimpse of the writing as the phone moved.</p>
+<table>
+<thead>
+<tr>
+<th>Frame 0 · 0.00 s</th>
+<th>Frame 96 · 3.20 s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="frames/f01.png"><img alt="Frame 0 · 0.00 s" src="frames/f01.png"/></a></td>
+<td><a href="frames/f02.png"><img alt="Frame 96 · 3.20 s" src="frames/f02.png"/></a></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Frame 148 · 4.93 s</th>
+<th>Frame 285 · 9.50 s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="frames/f03.png"><img alt="Frame 148 · 4.93 s" src="frames/f03.png"/></a></td>
+<td><a href="frames/f04.png"><img alt="Frame 285 · 9.50 s" src="frames/f04.png"/></a></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Frame 359 · 11.97 s</th>
+<th>Frame 549 · 18.30 s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="frames/f05.png"><img alt="Frame 359 · 11.97 s" src="frames/f05.png"/></a></td>
+<td><a href="frames/f06.png"><img alt="Frame 549 · 18.30 s" src="frames/f06.png"/></a></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Frame 625 · 20.83 s</th>
+<th>Frame 670 · 22.33 s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="frames/f07.png"><img alt="Frame 625 · 20.83 s" src="frames/f07.png"/></a></td>
+<td><a href="frames/f08.png"><img alt="Frame 670 · 22.33 s" src="frames/f08.png"/></a></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Frame 671 · 22.37 s</th>
+<th>Frame 672 · 22.40 s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="frames/f09.png"><img alt="Frame 671 · 22.37 s" src="frames/f09.png"/></a></td>
+<td><a href="frames/f10.png"><img alt="Frame 672 · 22.40 s" src="frames/f10.png"/></a></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Frame 673 · 22.43 s</th>
+<th>Ruling at frame 625</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="frames/f11.png"><img alt="Frame 673 · 22.43 s" src="frames/f11.png"/></a></td>
+<td><a href="page.png"><img alt="Ruling at frame 625" src="page.png"/></a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="purple-pixel-tests">Purple pixel tests</h2>
+<p>Bright patches are candidates for the barrel. The hand moves across the page twice.</p>
+<table>
+<thead>
+<tr>
+<th>Frame 98 · 3.27 s</th>
+<th>Frame 130 · 4.33 s</th>
+<th>Frame 210 · 7.00 s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="frames/m98.jpg"><img alt="Frame 98 · 3.27 s" src="frames/m98.jpg"/></a></td>
+<td><a href="m130.jpg"><img alt="Frame 130 · 4.33 s" src="m130.jpg"/></a></td>
+<td><a href="frames/m210.jpg"><img alt="Frame 210 · 7.00 s" src="frames/m210.jpg"/></a></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Frame 275 · 9.17 s</th>
+<th>Frame 363 · 12.10 s</th>
+<th>Frame 470 · 15.67 s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="frames/m275.jpg"><img alt="Frame 275 · 9.17 s" src="frames/m275.jpg"/></a></td>
+<td><a href="frames/m363.jpg"><img alt="Frame 363 · 12.10 s" src="frames/m363.jpg"/></a></td>
+<td><a href="frames/m470.jpg"><img alt="Frame 470 · 15.67 s" src="frames/m470.jpg"/></a></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Frame 500 · 16.67 s</th>
+<th>Frame 526 · 17.53 s</th>
+<th>Frame 560 · 18.67 s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="frames/m500.jpg"><img alt="Frame 500 · 16.67 s" src="frames/m500.jpg"/></a></td>
+<td><a href="frames/m526.jpg"><img alt="Frame 526 · 17.53 s" src="frames/m526.jpg"/></a></td>
+<td><a href="frames/m560.jpg"><img alt="Frame 560 · 18.67 s" src="frames/m560.jpg"/></a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-thumb-shadow-and-grip">The thumb, shadow and grip</h2>
+<p>I inspected these for other landmarks as the black end slipped out of view. The frames came from <a href="experiments/opt.py">opt.py</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Frame 130 · 4.33 s</th>
+<th>Frame 135 · 4.50 s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="frames/hand130.jpg"><img alt="Frame 130 · 4.33 s" src="frames/hand130.jpg"/></a></td>
+<td><a href="frames/hand135.jpg"><img alt="Frame 135 · 4.50 s" src="frames/hand135.jpg"/></a></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Frame 148 · 4.93 s</th>
+<th>Frame 171 · 5.70 s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="frames/hand148.jpg"><img alt="Frame 148 · 4.93 s" src="frames/hand148.jpg"/></a></td>
+<td><a href="frames/hand171.jpg"><img alt="Frame 171 · 5.70 s" src="frames/hand171.jpg"/></a></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Frame 193 · 6.43 s</th>
+<th>Frame 217 · 7.23 s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="frames/hand193.jpg"><img alt="Frame 193 · 6.43 s" src="frames/hand193.jpg"/></a></td>
+<td><a href="frames/hand217.jpg"><img alt="Frame 217 · 7.23 s" src="frames/hand217.jpg"/></a></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Frame 236 · 7.87 s</th>
+<th>Frame 263 · 8.77 s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="frames/hand236.jpg"><img alt="Frame 236 · 7.87 s" src="frames/hand236.jpg"/></a></td>
+<td><a href="frames/hand263.jpg"><img alt="Frame 263 · 8.77 s" src="frames/hand263.jpg"/></a></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Frame 286 · 9.53 s</th>
+<th>Frame 339 · 11.30 s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="frames/hand286.jpg"><img alt="Frame 286 · 9.53 s" src="frames/hand286.jpg"/></a></td>
+<td><a href="frames/hand339.jpg"><img alt="Frame 339 · 11.30 s" src="frames/hand339.jpg"/></a></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Frame 356 · 11.87 s</th>
+<th>Frame 450 · 15.00 s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="frames/hand356.jpg"><img alt="Frame 356 · 11.87 s" src="frames/hand356.jpg"/></a></td>
+<td><a href="frames/hand450.jpg"><img alt="Frame 450 · 15.00 s" src="frames/hand450.jpg"/></a></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Frame 519 · 17.30 s</th>
+<th>Frame 561 · 18.70 s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="frames/hand519.jpg"><img alt="Frame 519 · 17.30 s" src="frames/hand519.jpg"/></a></td>
+<td><a href="frames/hand561.jpg"><img alt="Frame 561 · 18.70 s" src="frames/hand561.jpg"/></a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="along-the-pen">Along the pen</h2>
+<p>The 30 narrow strips are in time order. The three stacked brightness profiles in the right column sample different parts of the barrel.</p>
+<table>
+<thead>
+<tr>
+<th>Rotated strips</th>
+<th>Raw profiles</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="stripes.png"><img alt="Rotated strips" src="stripes.png"/></a></td>
+<td><a href="strprof.png"><img alt="Raw profiles" src="strprof.png"/></a></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Frame 130</th>
+<th>Eleven samples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="orig.png"><img alt="Frame 130" src="orig.png"/></a></td>
+<td><a href="strip.png"><img alt="Eleven samples" src="strip.png"/></a></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Cap over time</th>
+<th>Detection traces</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="time.png"><img alt="Cap over time" src="time.png"/></a></td>
+<td><a href="plot.png"><img alt="Detection traces" src="plot.png"/></a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-stripe-correction">The stripe correction</h2>
+<p>Each pair compares the original strip offset on the left with the corrected version on the right. Look especially at the far right of each time plot.</p>
+<table>
+<thead>
+<tr>
+<th>Unaligned profiles · early</th>
+<th>Unaligned profiles · corrected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="pr2.png"><img alt="Unaligned profiles · early" src="pr2.png"/></a></td>
+<td><a href="replay/pr2.png"><img alt="Unaligned profiles · corrected" src="replay/pr2.png"/></a></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Cap-aligned profiles · early</th>
+<th>Cap-aligned profiles · corrected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="pr.png"><img alt="Cap-aligned profiles · early" src="pr.png"/></a></td>
+<td><a href="replay/pr.png"><img alt="Cap-aligned profiles · corrected" src="replay/pr.png"/></a></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Enhanced samples · early</th>
+<th>Enhanced samples · corrected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="en.png"><img alt="Enhanced samples · early" src="en.png"/></a></td>
+<td><a href="replay/en.png"><img alt="Enhanced samples · corrected" src="replay/en.png"/></a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="reconstructing-strokes">Reconstructing strokes</h2>
+<table>
+<thead>
+<tr>
+<th>Stripe taper</th>
+<th>Frequency bands</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="widths.png"><img alt="Stripe taper" src="widths.png"/></a></td>
+<td><a href="bands.png"><img alt="Frequency bands" src="bands.png"/></a></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Projected length</th>
+<th>Changes in angle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="rough.png"><img alt="Projected length" src="rough.png"/></a></td>
+<td><a href="sim.png"><img alt="Changes in angle" src="sim.png"/></a></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Separating gestures</th>
+<th>Cap height</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="strokes.png"><img alt="Separating gestures" src="strokes.png"/></a></td>
+<td><a href="st2.png"><img alt="Cap height" src="st2.png"/></a></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Varying the weights</th>
+<th>The last 30 samples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="tune.png"><img alt="Varying the weights" src="tune.png"/></a></td>
+<td><a href="last.jpg"><img alt="The last 30 samples" src="last.jpg"/></a></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>First timeline</th>
+<th>Two o gestures</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../pen-motion.png"><img alt="First timeline" src="../pen-motion.png"/></a></td>
+<td><a href="two-loops.png"><img alt="Two o gestures" src="two-loops.png"/></a></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Timeline preview</th>
+<th>Final preview</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="frames/sample.png"><img alt="Timeline preview" src="frames/sample.png"/></a></td>
+<td><a href="frames/confirm.png"><img alt="Final preview" src="frames/confirm.png"/></a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="after-the-photograph">After the photograph</h2>
+<p><a href="motion-and-ink.png"><img alt="The original motion estimates alongside the ink in the photograph" src="motion-and-ink.png"/></a></p>
+<p><a href="notebook.jpg">See the notebook</a> · <a href="../report.html">Return to the report</a></p>
+<footer><a href="#top">Back to top ↑</a></footer></main></body></html>

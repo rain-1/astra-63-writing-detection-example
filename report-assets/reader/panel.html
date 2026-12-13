@@ -1,0 +1,30 @@
+<section id="replay" aria-labelledby="replay-heading">
+<div class="kicker">Try the experiment</div>
+<h2 id="replay-heading">One gesture, eight projections</h2>
+<p>Pick a letter and drag the frame slider. The orange line shows the fitted stripe in the camera frame. The dot on the right shows the estimated tip. Try the first <b>o</b> at 800 px, then switch back to the first tuned estimate.</p>
+<div id="choices"></div>
+<div class="settings">
+<label>Estimate <select id="model">
+<option>Tuned 1 · original</option><option>Tuned 2</option><option>Tuned 3</option><option>Tuned 4</option>
+<option>Fixed · 650 px</option><option>Fixed · 800 px</option><option>Fixed · 950 px</option><option>Tilt only</option>
+</select></label>
+<span id="limits"></span></div>
+<div class="stage">
+<div class="source">
+
+<svg viewBox="0 0 1080 730" aria-hidden="true"><path d="M0 470H1080 M540 0V730" stroke="#766f80" stroke-width="2"/><circle id="crossing" cy="470" r="14" fill="#fff"/><line id="ruler" stroke="#ffb469" stroke-width="4" stroke-dasharray="12 8"/></svg>
+
+</div>
+<svg id="path" viewBox="0 0 330 226" role="img" aria-label="Estimated path in the writer's orientation"></svg>
+</div>
+<div class="legend"><span>Fitted stripe</span><span>Estimated tip · writer’s view</span></div>
+<div id="stats"></div>
+<div class="frames">
+<button id="prev" aria-label="Previous frame">←</button>
+<input type="range" min="0" max="1" id="scrub" step="1" aria-label="Frame number">
+<button id="next" aria-label="Next frame">→</button>
+</div>
+<div class="actions"><button id="run">Replay at ⅕ speed</button><button id="listen">Hear this gesture</button><output id="progress"></output></div>
+<audio preload="metadata" src="report-assets/a.wav" id="wave"></audio>
+<small>The pale line is the whole estimate, scaled to fit. The audio plays at normal speed with a short margin on either side. A gap between strokes has no estimated tip position.</small>
+</section>

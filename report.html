@@ -1,0 +1,578 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The letter I put back</title><style>*{box-sizing:border-box}
+:root{--accent:#096f66;--ink:#282330;--purple:#7d2e62;--rule:#d9d7d2;--mint:#e6f2ef;--paper:#fdfbf6;--mono:ui-monospace,'DejaVu Sans Mono',monospace;--sans:'DejaVu Sans',sans-serif}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.64 Georgia,'DejaVu Serif',serif}
+main{width:min(95%,1060px);margin:0 auto;padding:64px 0 100px}
+main>p,main>h1,main>h2,main>h3,main>nav,main>header,main>pre,main>audio,main>div,main>hr{max-width:775px;margin:1em auto}
+h1,h2,h3{line-height:1.14;font-weight:600;letter-spacing:-.036em}
+main>h1{font-size:clamp(2.2em,6.1vw,4.2em);margin-top:.26em;margin-bottom:.2em;line-height:1.02}
+main>h2{font-size:clamp(1.6em,4vw,2.2em);padding-top:1em;border-top:1px solid var(--rule);margin:1.85em auto .65em}
+main>h3{font-size:1.32em;line-height:1.3;margin:1.65em auto .45em}
+a{color:var(--accent);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{color:var(--purple)}
+strong{color:#60224b}
+header,nav,.kicker,#replay,small,table,figcaption,footer,main>p:has(>a:nth-child(3)){font:14px/1.62 var(--sans)}
+header,.kicker{color:var(--purple);font-weight:bold;text-transform:uppercase;letter-spacing:.14em;font-size:12px}
+header{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+nav{display:flex;gap:7px 18px;flex-wrap:wrap;border-block:1px solid var(--rule);padding:.85em 0}
+main>h1+p{font-size:1.16em;color:#655268;margin-top:1em}
+main>p:has(>img:only-child),main>p:has(>a:only-child>img){max-width:none;text-align:center;line-height:0;margin:1.65em auto .65em}
+img{max-width:100%;height:auto;vertical-align:middle}
+a:has(img){cursor:zoom-in}
+main>p:has(img)+p:has(em:only-child){font:14px/1.55 var(--sans);color:#585261;margin:1em auto 2em}
+main>p:has(img)+p em{font-style:normal}
+table{margin:1.25em auto 1.8em;max-width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+table:has(img){table-layout:fixed;width:100%}
+td,th{padding:.5em .7em;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+table:has(img) td,table:has(img) th{border:0;text-align:center;vertical-align:middle;padding:.35em}
+table:has(img) img{width:100%}
+th{font-weight:bold;color:var(--purple)}
+td:first-child{font-weight:600}
+code,pre{font-family:var(--mono);font-size:.84em}
+p code,td code{background:#eee9ed;padding:.11em .25em;border-radius:.16em;overflow-wrap:anywhere}
+pre{padding:1.3em;background:#282335;color:#f5efe9;overflow-x:auto;line-height:1.55;border-radius:6px}
+pre code{font-size:1em}
+footer{text-align:center;padding-top:36px;color:#605968}
+#replay{margin:35px auto;padding:27px 32px;width:min(96%,920px);border:1px solid #c8d9d3;border-radius:14px;background:white;scroll-margin-top:20px}
+#replay h2{font:600 32px/1.17 Georgia,'DejaVu Serif',serif;margin:6px 0 10px}
+#replay p{margin-top:5px;max-width:710px}
+button,select{border:1px solid #c6d6d0;background:#fff;padding:6px 12px;border-radius:6px;font:inherit;color:#144b47;cursor:pointer}
+button:hover:enabled,select:hover{background:var(--mint)}
+button:disabled{color:#adb9b6;cursor:default}
+#choices>div,.settings,.frames,.actions,.legend{display:flex;align-items:center;gap:.45em;flex-wrap:wrap}
+#choices>div{margin:.4em 0}
+#choices span{width:58px;font-weight:650}
+#choices button{font:700 20px Georgia,serif;width:44px;padding:5px 0}
+button[aria-pressed=true],button[aria-pressed=true]:hover:enabled,#run{background:var(--accent);border-color:var(--accent);color:#fff}
+#run:hover:enabled{background:#064d46}
+.settings,.legend{justify-content:space-between;margin:1em 0 .5em}
+select{margin-left:5px}
+#limits,output,#stats{font-size:13px;font-variant-numeric:tabular-nums}
+.stage{display:grid;grid-template-columns:1fr 1fr;overflow:hidden;border:1px solid var(--rule);border-radius:8px;background:#faf9f4}
+.source{position:relative;overflow:hidden;background:#23232a}
+.source video,.source svg{width:100%;position:absolute;bottom:0;left:0;display:block}
+.source video{height:auto}
+#unavailable{position:absolute;inset:0;background:#23232a;color:white;padding:12%;font-size:.83em}
+#path{width:100%;display:block}
+.legend,small{font-size:12.5px;color:#655f68}
+.legend{margin-top:4px}
+#stats{margin:.8em 0;text-align:center;color:#245552}
+.frames input{flex:1;min-width:50px;accent-color:var(--accent)}
+.actions{margin:.9em 0}
+.actions output{margin-left:auto}
+main>audio{width:100%;display:block}
+@media(max-width:650px){
+body{font-size:16px}main{padding:28px 0 50px;width:92%}
+table{font-size:12px;overflow-wrap:anywhere}td,th{padding:.42em}
+table:has(img) td,table:has(img) th{padding:3px}
+#replay{width:100%;padding:15px 10px}#replay h2{font-size:23px}
+#choices button{width:31px;font-size:18px}#choices span{width:40px;font-size:11px}
+#choices>div,.actions{gap:4px}#replay button,#replay select{font-size:12px}
+.actions output{width:100%;margin-top:6px}
+#stats,#limits,.legend{font-size:11px}
+header{font-size:10px}pre{font-size:.75em}
+}
+@media print{#replay,nav,header,audio{display:none}main{padding:0}body{font-size:12pt}img{max-height:80vh;object-fit:contain}h2,h3{break-after:avoid}tr,pre{break-inside:avoid}pre{white-space:pre-wrap;color:black}}
+</style></head><body><main id="top"><header>Handwriting study <a href="report.md">Markdown source</a></header>
+<h1>The letter I put back</h1>
+<p><em>How I read two lines of handwriting when the camera missed the pen tip</em></p>
+<p>At 18 seconds I had a problem. I could account for a <strong>t</strong>, a pause and a great looping <strong>y</strong>. Where was the <strong>r</strong> in <em>geometry</em>?</p>
+<p>I went back through the last second frame by frame. Still no <strong>r</strong>. I left it out of the plot, put it back into my answer, and said <strong>“tensor geometry.”</strong> You confirmed the phrase. Then you showed me the photograph.</p>
+<p>The <a href="report.html#replay">interactive edition</a> lets you step through each gesture and change the reconstruction. Below are the experiments in the order I tried them, including the ones that made the writing look like a row of squashed insects.</p>
+<p><a href="report-assets/a.wav">Listen to the audio</a> · <a href="#the-photograph">Jump to the photo comparison</a> · <a href="report-assets/experiments.zip">Download the experiments</a></p>
+<nav><a href="#1-what-the-camera-gave-me">Footage</a><a href="#3-turning-time-into-a-picture">Tracking</a><a href="#5-three-ways-to-find-a-tip-i-couldn-t-see">Depth</a><a href="#6-the-turn-that-made-letters-appear">Strokes</a><a href="#replay">Replay</a><a href="#the-photograph">The photograph</a><a href="#inside-the-working-directory">Code</a></nav><h2 id="1-what-the-camera-gave-me">1. What the camera gave me</h2>
+<p>The recording runs for 22.47 seconds, or 674 frames. I sampled it every two seconds and checked the last few frames in case the notebook moved into view. Here's the bottom of the shot before, during and after the writing.</p>
+<table>
+<thead>
+<tr>
+<th>Before · 0.00 s</th>
+<th>First pass · 4.93 s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="report-assets/frames/f01.png"><img alt="Hand holding pen against the paper" src="report-assets/frames/f01.png"/></a></td>
+<td><a href="report-assets/frames/f03.png"><img alt="The pen disappears below the picture" src="report-assets/frames/f03.png"/></a></td>
+</tr>
+<tr>
+<td><strong>Second pass · 11.97 s</strong></td>
+<td><strong>Afterwards · 20.83 s</strong></td>
+</tr>
+<tr>
+<td><a href="report-assets/frames/f05.png"><img alt="The barrel points out of view" src="report-assets/frames/f05.png"/></a></td>
+<td><a href="report-assets/frames/f07.png"><img alt="The hand has lifted and the visible ruling is blank" src="report-assets/frames/f07.png"/></a></td>
+</tr>
+</tbody>
+</table>
+<p>The paper was clearest after you lifted your hand. That was also when it became clear I was looking at the wrong end of the page. The ink was below the frame throughout the writing.</p>
+<p>Three things were still measurable. The white stripes told me <strong>which way the pen pointed</strong>. The edge of the black cap told me <strong>how far it had slid along that direction</strong> in the picture. The microphone picked up <strong>when it scratched</strong>.</p>
+<p>I used OpenCV to read the video upright at 1080 × 1920 and about 30 frames per second. I saved the bottom 730 rows of the first 604 frames as a NumPy array mapped to disk. That 1.4 GB file in <code>/tmp</code> let me try a new measurement without decoding the entire movie again. Frame numbers below start at zero.</p>
+<h2 id="2-getting-a-line-out-of-a-cloud-of-pixels">2. Getting a line out of a cloud of pixels</h2>
+<table>
+<thead>
+<tr>
+<th>Frame 130 · 4.33 s</th>
+<th>The first colour test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="report-assets/orig.png"><img alt="Original frame crop showing the pen against the hand" src="report-assets/orig.png"/></a></td>
+<td><a href="report-assets/m130.jpg"><img alt="White pixels show the purple candidates" src="report-assets/m130.jpg"/></a></td>
+</tr>
+</tbody>
+</table>
+<p>The right-hand picture was my first useful result. I sampled a row across the barrel. One purple pixel had red, green and blue values of <strong>125, 38, 68</strong>. A nearby patch of skin had <strong>217, 145, 128</strong>. Both were reddish under the lamp. What stood out on the barrel was how far blue rose above green.</p>
+<p>I tried a loose colour test, then adjusted it for the tracker. Here is the final test from <a href="report-assets/experiments/fit1.py">fit1.py</a>.</p>
+<pre><code class="language-python">purple = (b &gt; 1.09*g + 6) &amp; (r &gt; 1.25*g) &amp; (b &gt; 0.51*r) &amp; (b &gt; 35)
+</code></pre>
+<p>The early masks below show why I needed a second step. Even where one edge of the pen has vanished, the remaining specks still agree on a direction.</p>
+<table>
+<thead>
+<tr>
+<th>Frame 210</th>
+<th>Frame 275</th>
+<th>Frame 560</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="report-assets/frames/m210.jpg"><img alt="Mask with pen near the middle" src="report-assets/frames/m210.jpg"/></a></td>
+<td><a href="report-assets/frames/m275.jpg"><img alt="Mask with the pen moving towards the edge" src="report-assets/frames/m275.jpg"/></a></td>
+<td><a href="report-assets/frames/m560.jpg"><img alt="Only a diagonal section of the stripe remains" src="report-assets/frames/m560.jpg"/></a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="let-the-purple-pixels-vote">Let the purple pixels vote</h3>
+<p>I described a candidate line by its sideways slope <code>s = dx/dy</code> and where it crossed row 470 of the crop. For every slope I tried, every purple pixel at <code>(x, y)</code> voted for a crossing point.</p>
+<pre><code class="language-text">crossing at row 470 = x − (y − 470) × s
+</code></pre>
+<p>At the wrong slope, the votes spread out. At the right one, hundreds of pixels along the pen voted for almost the same spot. I counted votes in eight-pixel bins, picked the strongest cluster and fitted the line again, discarding distant points.</p>
+<h3 id="stand-the-pen-upright">Stand the pen upright</h3>
+<p>I rotated a narrow sampling window along that rough line. Now a stripe was a bright peak between two darker patches. I compared the brightness at each candidate with the brighter of its two neighbours 12 pixels away. That made it harder for the boundary between the pen and your hand to masquerade as a stripe.</p>
+<p><a href="report-assets/strip.png"><img alt="Eleven moments sampled along the estimated axis of the pen" src="report-assets/strip.png"/></a></p>
+<p><em>Read left to right. The mostly black eighth strip is frame 315, at 10.50 seconds. The tracker lost the pen as your hand swept back across the page.</em></p>
+<p>I estimated the centre of each peak from three brightness samples, gave stronger peaks more weight, and narrowed the acceptable distance from the fitted line from 6 to 4 to 2.5 pixels. In frame 130, <strong>220 samples</strong> survived. In frame 317, just <strong>eight</strong> did.</p>
+<p>Here are two different ways I looked at the stripes. On the left I kept the pictures intact. On the right I traded away most of the picture to fit 451 frames into one view.</p>
+<table>
+<thead>
+<tr>
+<th>Thirty upright samples</th>
+<th>Brightness along three strips over time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="report-assets/stripes.png"><img alt="Three rows of ten rotated pen samples" src="report-assets/stripes.png"/></a></td>
+<td><a href="report-assets/strprof.png"><img alt="Three strips of brightness readings stacked vertically" src="report-assets/strprof.png"/></a></td>
+</tr>
+</tbody>
+</table>
+<p>The stripes trade places as the barrel rolls. To check their separation without opening hundreds of images, I made a tiny plot right in the terminal.</p>
+<pre><code class="language-text">#########Xx;.             .;X###Xx.                       :xX##Xx.     .;x#
+;;::.....                 .xX##Xx:                       .xXXXX;.      .:;;
+xxxx;;;;;:::....          .;xXXXx;.                      :xXXXx;.
+</code></pre>
+<p><em>Actual output from <a href="report-assets/experiments/wprof.py">wprof.py</a>, clipped to the central columns of frame 263. Each row averages a different section of the shaft. Brighter pixels get denser characters. The two bright peaks stay about 30 characters apart even as the background changes.</em></p>
+<h2 id="3-turning-time-into-a-picture">3. Turning time into a picture</h2>
+<p>This was my favourite diagnostic. I took a strip just seven pixels wide down the centre of the upright pen, averaged it into a single column and put the next frame's column beside it. Repeat for frames 85–572.</p>
+<p><a href="report-assets/time.png"><img alt="A time strip showing the black cap undulating over the purple shaft" src="report-assets/time.png"/></a></p>
+<p><em>Time runs left to right. Height is distance along the rotated strip. The rippling black ribbon is the cap. The break near the middle is the return between lines. The diagonal black regions at the right come from sampling outside the picture.</em></p>
+<p>The boundary where black turns to purple was easier to locate than the tip of the black cap against a dark background. I smoothed the brightness along the pen, searched for a sharp rise and checked that the material above was dark and the material below looked purple. The result was a position and a score for each frame.</p>
+<h3 id="a-suspiciously-precise-jump">A suspiciously precise jump</h3>
+<p><a href="report-assets/plot.png"><img alt="Six original diagnostic traces of the tracker with the scratch signal overlaid in orange" src="report-assets/plot.png"/></a></p>
+<p><em>From the top, the blue traces show stripe offset from the rough line, slope, distance along the stripe to the cap, cap detection score, cap x and cap y. Orange is the compressed scratch level. The horizontal axis counts frames.</em></p>
+<p>Look at the square steps in the top row. Between frames 243 and 244 the offset jumps from <strong>−16.6 to +13.9 pixels</strong>. At 259 it jumps back. The change is almost exactly the distance between the two bright peaks in the terminal printout. The tracker had picked the next stripe.</p>
+<p>I marked six stretches in <a href="report-assets/experiments/rough.py">rough.py</a> and shifted the estimate back by one stripe, allowing for the angle. I also interpolated two suspicious cap distances at frames 176 and 469 and manually set the slope at frame 176 to 0.549. Those were manual repairs. You can see the untouched values in <a href="report-assets/experiments/cap.npy">cap.npy</a>.</p>
+<h2 id="4-hearing-the-spaces-between-strokes">4. Hearing the spaces between strokes</h2>
+<p>Try listening to the <a href="report-assets/a.wav">audio alone</a> from 4.3 seconds. There's a long scratch, a gap, then a very short one. That pair turned out to be the stem and crossbar of the first <strong>t</strong>.</p><audio controls="" preload="metadata" src="report-assets/a.wav"></audio>
+<p>I used FFmpeg to extract mono audio at 48 kHz. A short-time Fourier transform measured the frequencies in 16-millisecond windows, starting a new one every 2 milliseconds. I grouped them into five bands, smoothed each band and sampled it near the middle of each video frame.</p>
+<p><a href="report-assets/bands.png"><img alt="Five frequency bands with the writing concentrated in short bursts in the fourth row" src="report-assets/bands.png"/></a></p>
+<p><em>I drew this comparison for the expanded report from the original five measurements. Each row has its own scale so you can compare timing. The loudest burst in the fourth row comes during the final flourish.</em></p>
+<p>The <strong>5–9.5 kHz</strong> band had distinct bursts with a relatively quiet floor. The bottom band also caught the writing, but the final stroke overwhelmed much of the detail. I used the fourth row to decide which parts of a motion to examine closely.</p>
+<p>A soft stroke can be quiet. A hand sliding on paper can be loud. In the early plots I kept the quiet parts visible in pale blue so I could change my mind about where the pen lifted. The clearest break was around 10½ seconds, when a lull coincided with the cap crossing almost the entire picture.</p>
+<h2 id="5-three-ways-to-find-a-tip-i-couldn-t-see">5. Three ways to find a tip I couldn't see</h2>
+<h3 id="first-attempt-extend-the-line">First attempt · extend the line</h3>
+<p>I knew the position of the cap boundary and the apparent angle from vertical. If I guessed the distance from there to the tip in image pixels, I could draw a dot for every frame.</p>
+<pre><code class="language-text">angle = arctan(slope)
+tip x = cap x + length × sin(angle)
+tip y = cap y + length × cos(angle)
+</code></pre>
+<p>I flipped both axes to view the movement from your side of the desk. Here's the first attempt in full.</p>
+<p><a href="report-assets/rough.png"><img alt="Six rough traces, two lines of writing for each of three assumed projected lengths" src="report-assets/rough.png"/></a></p>
+<p><em>Each pair shows the first and second line. From top to bottom I tried 800, 650 and 950 pixels. Black segments are louder, pale blue ones quieter. Red dots are frames. The small blue numbers let me jump back into the video.</em></p>
+<p>The same little loops kept appearing, but they were horribly flat. At an extension of 800 pixels, a one-degree error moves the endpoint by about 14 pixels. Worse, the apparent length changes when the pen tilts towards the camera. I needed a way to estimate depth.</p>
+<h3 id="second-attempt-use-the-page-as-a-ruler">Second attempt · use the page as a ruler</h3>
+<table>
+<thead>
+<tr>
+<th>After the pen lifts</th>
+<th>After isolating the ruling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="report-assets/frames/f07.png"><img alt="Blank ruled sheet" src="report-assets/frames/f07.png"/></a></td>
+<td><a href="report-assets/page.png"><img alt="Ruling enhanced to reveal perspective and curvature" src="report-assets/page.png"/></a></td>
+</tr>
+</tbody>
+</table>
+<p>I subtracted two differently blurred views of the page and looked for dark peaks down individual columns. At column 300, successive lines occur at rows 183, 202, 222 and 242. Farther down they occur at 396, 426, 459 and 492. The visible spacing grows from about <strong>19 to 33 pixels</strong>.</p>
+<p>That gave me a sense of perspective. The trouble was that the tip was beyond the last visible ruling and the black end was above the paper. Knowing how the sheet recedes still left the pen free to tilt.</p>
+<h3 id="third-attempt-find-a-second-landmark-on-the-pen">Third attempt · find a second landmark on the pen</h3>
+<p>If I could track a printed mark partway down the barrel, I could watch its distance from the cap change. I tried stacking brightness readings from three different strips along the pen. Then I aligned them on the cap and removed broad variations in lighting to bring out faint detail.</p>
+<table>
+<thead>
+<tr>
+<th>Before aligning the cap</th>
+<th>After aligning the cap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="report-assets/pr2.png"><img alt="Three profiles with features moving up and down over time" src="report-assets/pr2.png"/></a></td>
+<td><a href="report-assets/pr.png"><img alt="Profiles shifted to share a cap origin" src="report-assets/pr.png"/></a></td>
+</tr>
+</tbody>
+</table>
+<p><em>Time runs across both pictures. Each stack contains three different strips. In the right-hand stack, a mark a fixed distance below the cap should leave a nearly horizontal streak. Several promising streaks disappear as the pen rolls.</em></p>
+<p><a href="report-assets/en.png"><img alt="Twenty-four high-contrast views looking for a mark on the barrel" src="report-assets/en.png"/></a></p>
+<p><em>I also enhanced local changes in brightness in 24 individual samples. The knuckle, the shadow and the stripe edges stand out beautifully. I couldn't follow a single printed mark for both lines.</em></p>
+<p>There was a second problem. My early strip sampler shifted <strong>towards</strong> the neighbouring stripe on the frames I meant to correct. I later changed <code>+30</code> to <code>−30</code> in <a href="report-assets/experiments/strip.py">strip.py</a>. While preparing this report I replayed both versions and reproduced all three early pictures exactly. Here are the <a href="report-assets/replay/pr2.png">corrected unaligned profiles</a>, <a href="report-assets/replay/pr.png">aligned profiles</a> and <a href="report-assets/replay/en.png">detail sheet</a>. The correction recovers more of the barrel on the right of the time plots. The landmark still comes and goes.</p>
+<h3 id="could-the-stripes-themselves-measure-depth">Could the stripes themselves measure depth?</h3>
+<p>Parallel stripes should appear to converge along a receding shaft. I measured their separation at many points and fitted a straight line to the change in width. <a href="report-assets/experiments/widths.py">widths.py</a> produced this plot.</p>
+<p><a href="report-assets/widths.png"><img alt="Stripe separation and taper measured on both sides of the tracked stripe" src="report-assets/widths.png"/></a></p>
+<p><em>Red and blue represent opposite sides. The first three rows give spacing in pixels, change in spacing per 400 pixels, and the number of samples supporting the fit. The fourth and fifth show an earlier tip estimate and slope. A run of zeroes can mean the fit failed.</em></p>
+<p><a href="report-assets/experiments/trial.py">trial.py</a> tried a perspective calculation using assumed camera and pen dimensions. One pair of consecutive frames shows why I abandoned it.</p>
+<table>
+<thead>
+<tr>
+<th>Frame</th>
+<th style="text-align:right">Stripe spacing</th>
+<th style="text-align:right">Change over 400 px</th>
+<th style="text-align:right">Predicted cap-to-tip length</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>233</td>
+<td style="text-align:right">28.83 px</td>
+<td style="text-align:right">−0.424 px</td>
+<td style="text-align:right">1,631 px</td>
+</tr>
+<tr>
+<td>234</td>
+<td style="text-align:right">29.16 px</td>
+<td style="text-align:right">−1.740 px</td>
+<td style="text-align:right">1,423 px</td>
+</tr>
+</tbody>
+</table>
+<p>The estimated length changed by <strong>208 pixels in one thirtieth of a second</strong>. The projection amplified errors in precisely the quantity I trusted least. <a href="report-assets/experiments/trial.txt">See the full numerical trial.</a></p>
+<h2 id="6-the-turn-that-made-letters-appear">6. The turn that made letters appear</h2>
+<p>I stopped trying to locate the tip in the room. I wanted to know when it went <strong>up and down within a letter</strong>. The angle varied slowly as your hand moved across the page, with smaller, faster changes superimposed on it. I subtracted a smoothed version of the slope and used the difference as a first estimate of vertical movement.</p>
+<p>I initially applied that displacement in the wrong direction when projecting back onto the stripe. The camera faced you, so moving up the page meant moving down the image. Correcting that sign gave me the following plot.</p>
+<p><a href="report-assets/sim.png"><img alt="First tilt-based traces showing loops and arches emerging from the continuous path" src="report-assets/sim.png"/></a></p>
+<p><em>The three pairs use different amounts of smoothing and vertical scaling. Compare the first-line loop near frame 265 with its flattened counterpart in the fixed-length plot. The long lines between clusters still include travel through the air.</em></p>
+<h3 id="cut-the-continuous-path-into-gestures">Cut the continuous path into gestures</h3>
+<p>I went back to the <a href="report-assets/experiments/tab.txt">frame table</a> and used the sound and reversals of direction to pick candidate stroke boundaries. An early sketch of the second line had separate intervals for the bowl and descender of the <strong>g</strong>. I later plotted them together. Both <strong>t</strong> candidates kept two intervals each.</p>
+<p><a href="report-assets/strokes.png"><img alt="Early segmented estimates with frame numbers and red dots at the beginnings of strokes" src="report-assets/strokes.png"/></a></p>
+<p><em>Left column, first line. Right column, second line. Each row is a different calculation. The blue numbers identify video frames. The red dots now mark stroke starts. I laid the groups out with even gaps, so the spacing no longer represents the page.</em></p>
+<p>The most useful part of this step was seeing the same group change shape under different assumptions. If a loop survived all four rows, it deserved more attention than a hook that appeared in just one.</p>
+<h3 id="let-the-cap-contribute-again">Let the cap contribute again</h3>
+<p>The next version added the cap height and sideways movement. I centred each input within each stroke. This is the calculation in <a href="report-assets/experiments/tune.py">tune.py</a>, in slightly more descriptive notation.</p>
+<pre><code class="language-text">Δvalue = value in this frame − average over this stroke
+
+vertical movement = −B × Δslope + C × Δcrossing + D × Δcap height
+horizontal position = −(crossing + (assumed row + vertical movement − 470) × slope)
+</code></pre>
+<p>The assumed row sets the baseline in image pixels. The weights were trial settings. Increasing <strong>B</strong> stretches changes in tilt. <strong>C</strong> lets sideways movement affect the apparent height. <strong>D</strong> adds the cap's movement. I varied them to see which details were stable.</p>
+<p><a href="report-assets/st2.png"><img alt="Second set of segmented traces with cap height contributing to the estimate" src="report-assets/st2.png"/></a></p>
+<p><em>The two humps in the middle of the second line are much easier to pick out here. The first-line s changes from a kink to a long downstroke depending on the settings.</em></p>
+<p>By the end of the second line the cap had almost disappeared at the left edge. I looked for another reference on the thumb and in the pen's shadow. These two frames show why I dropped the cap contribution for the final groups.</p>
+<table>
+<thead>
+<tr>
+<th>Frame 450 · 15.00 s</th>
+<th>Frame 561 · 18.70 s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="report-assets/frames/hand450.jpg"><img alt="Black cap still visible in front of the wrist" src="report-assets/frames/hand450.jpg"/></a></td>
+<td><a href="report-assets/frames/hand561.jpg"><img alt="The cap has passed the left edge, leaving the thumb and barrel" src="report-assets/frames/hand561.jpg"/></a></td>
+</tr>
+</tbody>
+</table>
+<p>I varied the weights with position across the page and used a different approximate writing row for each line. In the last two groups I set the cap weight to zero. Here are the four final variants.</p>
+<p><a href="report-assets/tune.png"><img alt="Four variants of the final hand-tuned model, with artificial gaps between gestures" src="report-assets/tune.png"/></a></p>
+<p><em>The first e, the round o and the two humps of the m are especially persistent. The t crossbars float away because centring each stroke separately loses where the second stroke sat relative to the first.</em></p>
+<h2 id="7-reading-the-two-lines">7. Reading the two lines</h2>
+<p>The shapes suggested several possible readings. At one point the six groups on the first line looked enough like <strong>London</strong> to be worth checking. The separate short stroke after the first downstroke and the loop at the start of the second group made <strong>t</strong> followed by <strong>e</strong> more convincing. The second line supplied the strongest clue. It had a descending loop, an <strong>e</strong>, a round loop, two humps, another <strong>e</strong> and a crossed stem.</p>
+<p><a href="pen-motion.png"><img alt="Original timeline with tentative readings tensor and geomety" src="pen-motion.png"/></a></p>
+<p><em>This is the chart from my first answer. The purple line and green bars come from the measurements. I assigned the letters and shaded intervals by hand. The question mark on the s and the seven groups on line two are both original.</em></p>
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th>Gesture</th>
+<th>Frames</th>
+<th>What I used</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>t</td>
+<td>131–138, 148–151</td>
+<td>Tall motion, pause, short sideways stroke</td>
+</tr>
+<tr>
+<td>1</td>
+<td>e</td>
+<td>164–176</td>
+<td>Small loop turning into an open sweep</td>
+</tr>
+<tr>
+<td>1</td>
+<td>n</td>
+<td>191–213</td>
+<td>Down, back up and over a shoulder</td>
+</tr>
+<tr>
+<td>1</td>
+<td>s?</td>
+<td>225–244</td>
+<td>Two changes of direction, with a particularly unreliable end</td>
+</tr>
+<tr>
+<td>1</td>
+<td>o</td>
+<td>260–271</td>
+<td>A nearly closed loop</td>
+</tr>
+<tr>
+<td>1</td>
+<td>r</td>
+<td>282–306</td>
+<td>A rise like the n, then a shoulder that trails off</td>
+</tr>
+<tr>
+<td>2</td>
+<td>g</td>
+<td>333–366</td>
+<td>A bowl followed by a long return below it</td>
+</tr>
+<tr>
+<td>2</td>
+<td>e</td>
+<td>384–399</td>
+<td>The opening loop again</td>
+</tr>
+<tr>
+<td>2</td>
+<td>o</td>
+<td>413–426</td>
+<td>Another compact loop</td>
+</tr>
+<tr>
+<td>2</td>
+<td>m</td>
+<td>437–467</td>
+<td>Two successive arches</td>
+</tr>
+<tr>
+<td>2</td>
+<td>e</td>
+<td>483–498</td>
+<td>A third version of the e</td>
+</tr>
+<tr>
+<td>2</td>
+<td>t</td>
+<td>511–523, 532–536</td>
+<td>Another long stroke and a separate short one</td>
+</tr>
+<tr>
+<td>2</td>
+<td>y</td>
+<td>548–572</td>
+<td>A dip, a rise and a large looping finish</td>
+</tr>
+</tbody>
+</table>
+<p>These are the original timeline windows. The final shape plot stops the <strong>s</strong> at 240 and the <strong>r</strong> at 304. I let the timeline run a few frames longer to include the last audible bursts. Changing a boundary by two frames matters when a whole letter takes twelve.</p>
+<p><a href="report.html#replay">Replay any of these 13 groups one frame at a time</a> and switch between the fixed-length and tilt estimates.</p>
+<section aria-labelledby="replay-heading" id="replay">
+<div class="kicker">Try the experiment</div>
+<h2 id="replay-heading">One gesture, eight projections</h2>
+<p>Pick a letter and drag the frame slider. The orange line shows the fitted stripe in the camera frame. The dot on the right shows the estimated tip. Try the first <b>o</b> at 800 px, then switch back to the first tuned estimate.</p>
+<div id="choices"></div>
+<div class="settings">
+<label>Estimate <select id="model">
+<option>Tuned 1 · original</option><option>Tuned 2</option><option>Tuned 3</option><option>Tuned 4</option>
+<option>Fixed · 650 px</option><option>Fixed · 800 px</option><option>Fixed · 950 px</option><option>Tilt only</option>
+</select></label>
+<span id="limits"></span></div>
+<div class="stage">
+<div class="source">
+<svg aria-hidden="true" viewbox="0 0 1080 730"><path d="M0 470H1080 M540 0V730" stroke="#766f80" stroke-width="2"></path><circle cy="470" fill="#fff" id="crossing" r="14"></circle><line id="ruler" stroke="#ffb469" stroke-dasharray="12 8" stroke-width="4"></line></svg>
+</div>
+<svg aria-label="Estimated path in the writer's orientation" id="path" role="img" viewbox="0 0 330 226"></svg>
+</div>
+<div class="legend"><span>Fitted stripe</span><span>Estimated tip · writer’s view</span></div>
+<div id="stats"></div>
+<div class="frames">
+<button aria-label="Previous frame" id="prev">←</button>
+<input aria-label="Frame number" id="scrub" max="1" min="0" step="1" type="range"/>
+<button aria-label="Next frame" id="next">→</button>
+</div>
+<div class="actions"><button id="run">Replay at ⅕ speed</button><button id="listen">Hear this gesture</button><output id="progress"></output></div>
+<audio id="wave" preload="metadata" src="report-assets/a.wav"></audio>
+<small>The pale line is the whole estimate, scaled to fit. The audio plays at normal speed with a short margin on either side. A gap between strokes has no estimated tip position.</small>
+</section>
+<h3 id="a-dozen-frames-inside-one-o">A dozen frames inside one o</h3>
+<p>Here is a compact extract from <a href="report-assets/experiments/tab.py">tab.py</a>. The coordinates are the visible cap boundary in the crop. Every hash represents roughly a tenth of a unit of the scratch signal.</p>
+<pre><code class="language-text">frame    time    tilt    cap x   cap y    scratch
+ 260     8.67   24.5°     134     320    #
+ 261     8.70   25.0°     143     321    ##
+ 262     8.73   26.0°     148     326    #####
+ 263     8.77   27.2°     147     330    ##########
+ 264     8.80   27.9°     139     333    ###############
+ 265     8.83   28.2°     122     334    ##############
+ 266     8.87   27.7°     109     332    ##########
+ 267     8.90   26.8°     107     327    ######
+ 268     8.93   25.9°     112     323    #####
+ 269     8.97   25.1°     121     319    ######
+ 270     9.00   24.7°     133     318    ######################
+ 271     9.03   24.9°     137     319    #################
+</code></pre>
+<p>The cap went right, down, left and back up. At frame 270 it was within a couple of pixels of its starting position, just as the scratching became loud again. Five seconds later, I found a similar movement on the second line.</p>
+<p><a href="report-assets/two-loops.png"><img alt="Two overlaid traces of the candidate o gestures and their scratch levels" src="report-assets/two-loops.png"/></a></p>
+<p><em>I made this overlay after the first answer. The two intervals contain 12 and 14 frames. I stretched them to the same duration and subtracted their starting angles. Each dot is a video frame.</em></p>
+<p>What stands out is the timing. In each case the tilt rises about 3½ degrees, the sound dips, and there's another burst as the angle comes back down. That was much more useful than asking whether either estimated outline looked perfectly round.</p>
+<h2 id="8-the-last-second">8. The last second</h2>
+<p>By now I had a plausible phrase and one awkward detail. After the second <strong>t</strong>, there was only one group left. I went through frames 545–574, five frames per row.</p>
+<p><a href="report-assets/last.jpg"><img alt="Thirty consecutive frames showing the pen moving through the final flourish" src="report-assets/last.jpg"/></a></p>
+<p><em>The pen comes back into view as the hand sweeps left in the fifth row, then accelerates out of the crop in the sixth. The tail is the loudest part of the writing.</em></p>
+<p>The <a href="report-assets/experiments/wr.txt">late stripe measurements</a> tell their own story. At frame 564, 380 samples supported the width estimate. Two frames later there were 46. By frame 567 there were none. I could identify a big returning gesture, but I couldn't justify splitting it into two letters.</p>
+<p>That left <strong>ten[s?]or</strong> and <strong>geomety</strong>. I recognised the familiar mathematical phrase and supplied the missing <strong>r</strong> in my answer. The chart kept the discrepancy.</p>
+<h2 id="the-photograph">The photograph</h2>
+<p>The <a href="report-assets/notebook.jpg">photograph you sent afterwards</a> reads <strong>tensor</strong> on the first line and <strong>geomety</strong> on the second. There is a clear space between the <strong>t</strong> and <strong>y</strong>. The missing <strong>r</strong> was missing on the page, too.</p>
+<p>For this comparison I took the first of the four original settings in <code>tune.py</code> and kept its frame boundaries. Separately, I counted connected patches of purple ink in the photograph, discarded specks smaller than 251 pixels and sorted the remaining patches left to right on each line. There were six on the first and seven on the second.</p>
+<p><a href="report-assets/motion-and-ink.png"><img alt="All thirteen estimated gestures above the actual ink measurements from the notebook" src="report-assets/motion-and-ink.png"/></a></p>
+<p><em>Teal is the motion estimate. Purple is the distribution of ink pixels in the later photo. I centred and scaled each shape separately, preserving its proportions. The photograph was never used to tune the estimates.</em></p>
+<p>The comparison changed how I read the result. The <strong>m</strong> has two distinct humps in both versions. The first <strong>o</strong> nearly closes. Both <strong>t</strong> estimates find two strokes but miss where they cross. The <strong>s</strong> is barely recognisable in isolation. Context carried some of the reading.</p>
+<p><strong>The motion chart preserved a spelling detail that I corrected in my answer.</strong></p>
+<h2 id="inside-the-working-directory">Inside the working directory</h2>
+<p>The original work lived in <code>/tmp/pen.QkAr3dL</code>. The files here are local copies. The <a href="report-assets/experiments.zip">experiment archive</a> includes the scripts, small measurement arrays, terminal output and <a href="report-assets/experiments/README.md">replay instructions</a>. The 1.4 GB frame cache can be rebuilt from the recording.</p>
+<table>
+<thead>
+<tr>
+<th>Experiment</th>
+<th>Source and working material</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Read the video and sample colours</td>
+<td><a href="report-assets/experiments/read.py">Frame reader</a> · <a href="report-assets/experiments/inspect1.py">First masks</a> · <a href="report-assets/experiments/inspect1.txt">Pixel readings</a></td>
+</tr>
+<tr>
+<td>Fit the barrel and cap</td>
+<td><a href="report-assets/experiments/fit1.py">Stripe fitter</a> · <a href="report-assets/experiments/fit1.txt">Weak fits</a> · <a href="report-assets/experiments/cap.py">Cap and audio</a> · <a href="report-assets/experiments/plot.py">Diagnostic plots</a></td>
+</tr>
+<tr>
+<td>Search for marks on the pen</td>
+<td><a href="report-assets/experiments/strip.py">Strip sampler</a> · <a href="report-assets/strprof.png">Raw brightness stack</a> · <a href="report-assets/experiments/prof.py">Profile comparison</a> · <a href="report-assets/experiments/det.py">Detail enhancement</a></td>
+</tr>
+<tr>
+<td>Explore depth</td>
+<td><a href="report-assets/experiments/geo.py">Page ruling</a> · <a href="report-assets/experiments/wprof.txt">ASCII cross-sections</a> · <a href="report-assets/experiments/widths.py">Width fits</a> · <a href="report-assets/experiments/trial.py">Perspective trial</a></td>
+</tr>
+<tr>
+<td>Compare paths and boundaries</td>
+<td><a href="report-assets/experiments/rough.py">Fixed lengths</a> · <a href="report-assets/experiments/simple.py">Tilt model</a> · <a href="report-assets/experiments/reg.txt">Two assumed writing rows</a> · <a href="report-assets/experiments/tab.txt">Frame table</a></td>
+</tr>
+<tr>
+<td>Separate and adjust strokes</td>
+<td><a href="report-assets/experiments/strokes.py">First groups</a> · <a href="report-assets/experiments/st2.py">Cap correction</a> · <a href="report-assets/experiments/tune.py">Position-dependent weights</a> · <a href="report-assets/experiments/evidence.py">Final chart</a></td>
+</tr>
+<tr>
+<td>Check the interpretation afterwards</td>
+<td><a href="report-assets/experiments/compare_o.py">Two loops</a> · <a href="report-assets/experiments/bands.py">Five audio bands</a> · <a href="report-assets/experiments/validation.py">Ink comparison</a></td>
+</tr>
+</tbody>
+</table>
+<p>The <a href="report-assets/gallery.html">contact sheets and remaining frames</a> include every original crop, hand study, mask and plot, with both versions of the texture experiments. To start experimenting, run <code>python tab.py 260 271</code> in the extracted folder, then try <code>python tab.py 413 426</code>. Those two short tables are enough to see the repeated gesture.</p>
+<footer><a href="#top">Back to top ↑</a></footer></main><script>const $=id=>document.getElementById(id);
+const groups=[{"line":1,"index":1,"letter":"t","lo":131,"hi":151,"readings":[[23.24,0.136,221,585.92,0.42940853919162997],[24.52,0.506,219,579.28,0.45624924867293687],[26.12,2.599,216,569.6,0.49036400631565374],[27.34,2.507,213,561.59,0.517001304350668],[28.19,1.881,211,553.68,0.5359867602336417],[28.69,1.244,208,544.42,0.5473359724654917],[28.76,0.795,207,536.42,0.548887701877558],[28.45,0.708,210,527.61,0.5418245142949615],[29.43,0.37,214,507.73,0.5642123696694646],[29.56,0.174,216,502.01,0.5671508001812015],[29.31,0.141,218,512.94,0.5614408858508245],[29.44,0.143,218,523.18,0.5644783064440879],[29.76,0.141,215,526.15,0.5717339023996205],[29.74,0.144,210,526.9,0.5713946015657713],[29.15,0.144,204,531.61,0.5577205494500005],[28.59,0.126,200,536.61,0.5448802755008966],[28.63,0.179,198,532.89,0.545820122418798],[28.46,0.129,198,533.65,0.5421060331098838],[27.63,0.127,201,536.5,0.5233486896528197],[26.59,0.723,205,530.8,0.5004907822434262],[26.41,1.093,205,511.82,0.49666958675221157]],"paths":[[[[131,-917.15,-72.628],[132,-919.902,-47.832],[133,-920.414,-16.679],[134,-918.886,7.637],[135,-914.765,25.056],[136,-907.849,34.732],[137,-900.357,35.693],[138,-887.767,34.021]],[[148,-900.253,19.57],[149,-898.194,4.713],[150,-885.031,-11.951],[151,-863.536,-12.332]]],[[[131,-917.607,-73.692],[132,-920.12,-48.309],[133,-920.279,-16.405],[134,-918.46,8.461],[135,-914.226,26.062],[136,-907.327,35.686],[137,-900.088,36.184],[138,-888.854,32.014]],[[148,-898.513,22.78],[149,-897.256,6.506],[150,-885.6,-13.089],[151,-865.455,-16.196]]],[[[131,-920.069,-79.426],[132,-922.388,-53.28],[133,-922.022,-19.959],[134,-919.634,6.189],[135,-914.494,25.563],[136,-906.096,37.935],[137,-897.234,41.383],[138,-883.663,41.595]],[[148,-900.938,18.307],[149,-899.353,2.498],[150,-885.468,-12.824],[151,-861.375,-7.981]]],[[[131,-922.903,-86.026],[132,-924.203,-57.258],[133,-922.477,-20.886],[134,-918.909,7.592],[135,-912.959,28.425],[136,-904.482,40.884],[137,-896.087,43.473],[138,-882.471,43.795]],[[148,-899.958,20.114],[149,-898.903,3.358],[150,-885.823,-13.534],[151,-862.347,-9.939]]],[[[131,-778.888,919.376],[132,-784.288,919.327],[133,-790.105,919.671],[134,-794.167,919.859],[135,-794.954,920.141],[136,-791.766,921.912],[137,-785.419,923.637],[138,-771.018,919.238]],[[148,-789.212,941.415],[149,-782.146,939.364],[150,-764.233,936.412],[151,-743.088,935.641]]],[[[131,-838.073,1057.206],[132,-846.551,1055.794],[133,-856.146,1054.35],[134,-863.055,1053.105],[135,-865.815,1052.348],[136,-863.785,1053.492],[137,-857.595,1055.131],[138,-842.477,1051.123]],[[148,-860.699,1073.285],[149,-851.699,1072.264],[150,-831.368,1070.55],[151,-809.812,1069.983]]],[[[131,-897.258,1195.036],[132,-908.814,1192.261],[133,-922.188,1189.029],[134,-931.943,1186.35],[135,-936.676,1184.555],[136,-935.803,1185.072],[137,-929.77,1186.625],[138,-913.935,1183.008]],[[148,-932.186,1205.154],[149,-921.252,1205.164],[150,-898.503,1204.688],[151,-876.536,1204.326]]],[[[131,-843.087,-38.882],[132,-846.619,-25.944],[133,-848.846,-9.464],[134,-849.454,3.202],[135,-847.416,11.978],[136,-841.681,16.892],[137,-834.535,16.879],[138,-824.232,12.55]],[[148,-833.411,7.051],[149,-830.889,-2.501],[150,-818.094,-14.028],[151,-797.884,-15.967]]]]},{"line":1,"index":2,"letter":"e","lo":164,"hi":176,"readings":[[27.49,0.132,213,461.21,0.5202886573009531],[26.49,0.376,215,453.61,0.4983048394379382],[25.65,0.893,216,450.61,0.4801332817088126],[25.06,1.249,217,457.41,0.4675068218612488],[24.84,1.394,218,467.28,0.4629501255724196],[25.58,0.508,216,468.83,0.47866770099807343],[27.4,0.803,210,462.66,0.518273977018716],[28.64,2.106,207,460.16,0.5460313508506273],[29.35,1.43,204,453.25,0.5623012073139941],[29.75,0.672,201,442.2,0.5715994911297004],[29.64,0.659,201,438.53,0.5689205232410076],[29.45,0.458,201,435.51,0.5646084409018548],[28.77,0.428,207,428.39,0.549]],"paths":[[[[164,-817.362,3.705],[165,-803.861,-14.647],[166,-796.354,-31.87],[167,-799.798,-44.141],[168,-808.456,-48.738],[169,-815.742,-36.515],[170,-821.983,-5.082],[171,-825.988,18.256],[172,-822.662,31.256],[173,-814.653,36.634],[174,-810.689,34.083],[175,-806.826,30.57],[176,-791.685,26.49]]],[[[164,-817.89,2.69],[165,-805.687,-18.313],[166,-798.739,-36.836],[167,-802.15,-49.172],[168,-810.485,-53.12],[169,-816.959,-39.058],[170,-821.437,-4.028],[171,-824.167,21.592],[172,-820.177,35.675],[173,-811.762,41.692],[174,-808.073,38.681],[175,-804.61,34.494],[176,-792.117,25.702]]],[[[164,-819.33,-0.078],[165,-804.639,-16.209],[166,-796.504,-32.182],[167,-800.772,-46.224],[168,-810.745,-53.681],[169,-818.218,-41.687],[170,-823.439,-7.892],[171,-827.065,16.284],[172,-822.486,31.569],[173,-812.261,40.818],[174,-807.644,39.435],[175,-803.304,36.808],[176,-788.09,33.038]]],[[[164,-817.796,2.87],[165,-804.365,-15.659],[166,-797.416,-34.081],[167,-802.064,-48.986],[168,-811.828,-56.022],[169,-818.89,-43.092],[170,-823.379,-7.775],[171,-826.025,18.189],[172,-821.31,33.661],[173,-811.911,41.431],[174,-807.702,39.333],[175,-803.701,36.105],[176,-787.547,34.027]]],[[[164,-694.768,918.896],[165,-677.447,919.188],[166,-667.032,920.752],[167,-668.33,921.158],[168,-675.926,920.693],[169,-685.067,921.746],[170,-698.3,924.665],[171,-708.754,925.27],[172,-710.044,926.692],[173,-705.094,929.922],[174,-700.532,930.521],[175,-695.619,930.695],[176,-677.773,923.015]]],[[[164,-764.001,1051.963],[165,-744.347,1053.443],[166,-731.956,1055.973],[167,-731.857,1057.042],[168,-738.943,1056.814],[169,-749.831,1057.045],[170,-767.321,1057.841],[171,-780.641,1056.922],[172,-783.564,1057.439],[173,-779.531,1060.149],[174,-774.706,1060.898],[175,-769.367,1061.314],[176,-750.111,1054.42]]],[[[164,-833.234,1185.03],[165,-811.247,1187.698],[166,-796.881,1191.195],[167,-795.383,1192.926],[168,-801.96,1192.934],[169,-814.594,1192.344],[170,-836.343,1191.018],[171,-852.527,1188.575],[172,-857.083,1188.187],[173,-853.969,1190.376],[174,-848.881,1191.275],[175,-843.115,1191.932],[176,-822.449,1185.825]]],[[[164,-752.784,-0.404],[165,-738.094,-10.895],[166,-728.822,-19.445],[167,-730.988,-25.184],[168,-738.957,-26.844],[169,-745.653,-18.317],[170,-751.747,2.209],[171,-756.729,16.87],[172,-753.598,25.852],[173,-744.34,31.416],[174,-739.455,31.064],[175,-734.768,29.967],[176,-723.041,23.295]]]]},{"line":1,"index":3,"letter":"n","lo":191,"hi":213,"readings":[[22.74,0.148,228,443.83,0.4191192056939989],[23.2,0.685,228,445.49,0.4286149002875806],[23.55,1.331,229,451.56,0.4359425500259798],[24.0,1.319,229,455.34,0.44526200423216855],[24.28,0.832,228,455.3,0.4511008807191084],[24.53,0.215,227,452.02,0.4563169945345347],[24.83,0.16,225,447.53,0.46270028791150825],[25.03,0.163,222,443.76,0.46694949650222684],[25.02,0.139,221,440.31,0.46682068214611006],[24.44,0.213,223,438.77,0.4545325416667123],[23.75,1.339,225,433.91,0.43999335851268057],[23.0,0.886,227,427.73,0.4244761900911792],[21.99,0.702,230,423.83,0.403755037367864],[21.02,0.624,232,422.73,0.3841815292627484],[20.35,0.339,233,425.52,0.3709810377734559],[19.98,0.192,236,429.82,0.36361658406261543],[20.07,0.395,237,429.95,0.3653375640503487],[20.67,0.777,238,427.53,0.3772000444843149],[21.58,1.194,238,424.63,0.3954451041121498],[22.24,1.533,237,422.9,0.4089418978089609],[22.88,0.981,235,416.45,0.42195280578210737],[23.43,0.536,232,406.42,0.43334100261100456],[23.78,0.394,230,389.63,0.4406164730718915]],"paths":[[[[191,-736.267,-11.467],[192,-739.884,-0.575],[193,-746.908,8.78],[194,-752.871,18.059],[195,-754.401,23.246],[196,-753.052,26.593],[197,-751.838,28.607],[198,-750.931,28.464],[199,-748.692,25.68],[200,-742.888,17.197],[201,-732.936,6.663],[202,-721.223,-5.131],[203,-709.617,-21.547],[204,-700.323,-36.273],[205,-696.644,-44.558],[206,-696.17,-46.216],[207,-695.642,-40.963],[208,-696.912,-27.882],[209,-700.232,-10.65],[210,-702.749,1.951],[211,-700.865,12.248],[212,-694.987,20.366],[213,-679.944,27.409]]],[[[191,-734.927,-8.268],[192,-738.445,2.782],[193,-745.34,12.376],[194,-750.931,22.415],[195,-752.227,28.064],[196,-750.614,31.937],[197,-748.797,35.178],[198,-747.303,36.233],[199,-744.832,33.949],[200,-739.965,23.629],[201,-731.109,10.814],[202,-720.458,-3.331],[203,-709.93,-22.322],[204,-701.562,-39.497],[205,-698.526,-49.631],[206,-698.629,-52.979],[207,-698.467,-48.695],[208,-699.837,-35.636],[209,-702.942,-17.502],[210,-705.247,-4.156],[211,-703.074,7.014],[212,-696.968,15.795],[213,-682.4,21.833]]],[[[191,-736.952,-13.101],[192,-741.03,-3.249],[193,-749.14,3.658],[194,-755.772,11.545],[195,-757.347,16.714],[196,-755.471,21.292],[197,-753.334,25.374],[198,-751.549,27.141],[199,-748.57,25.941],[200,-742.752,17.497],[201,-732.334,8.03],[202,-719.984,-2.213],[203,-708.082,-17.745],[204,-698.904,-32.579],[205,-695.821,-42.338],[206,-696.182,-46.248],[207,-695.943,-41.787],[208,-697.158,-28.533],[209,-700.255,-10.709],[210,-702.634,2.235],[211,-699.838,14.683],[212,-692.46,26.198],[213,-675.191,38.195]]],[[[191,-738.002,-15.606],[192,-741.239,-3.738],[193,-748.284,5.623],[194,-754.164,15.156],[195,-755.483,20.848],[196,-753.767,25.026],[197,-752.242,27.734],[198,-751.19,27.91],[199,-748.889,25.257],[200,-743.198,16.514],[201,-733.154,6.167],[202,-721.313,-5.343],[203,-709.947,-22.365],[204,-700.992,-38.014],[205,-697.656,-47.283],[206,-697.342,-49.438],[207,-696.503,-43.318],[208,-697.048,-28.24],[209,-699.452,-8.679],[210,-701.283,5.537],[211,-698.457,17.956],[212,-691.413,28.613],[213,-674.535,39.683]]],[[[191,-628.223,909.96],[192,-633.139,907.811],[193,-641.162,904.934],[194,-648.443,903.692],[195,-650.913,903.624],[196,-650.467,904.877],[197,-650.236,908.09],[198,-649.905,911.465],[199,-647.53,913.899],[200,-639.813,912.313],[201,-627.975,911.07],[202,-614.593,910.21],[203,-601.106,909.075],[204,-590.627,907.023],[205,-586.499,903.938],[206,-586.029,899.595],[207,-585.83,896.669],[208,-587.846,895.015],[209,-592.531,894.58],[210,-596.399,894.268],[211,-596.133,895.825],[212,-592.006,898.272],[213,-578.805,899.335]]],[[[191,-686.204,1048.301],[192,-692.232,1045.681],[193,-701.105,1042.436],[194,-709.457,1040.722],[195,-712.592,1040.356],[196,-712.738,1041.341],[197,-713.225,1044.223],[198,-713.369,1047.378],[199,-710.98,1049.818],[200,-701.882,1048.869],[201,-688.385,1048.367],[202,-673.203,1048.286],[203,-657.265,1048.166],[204,-644.421,1047.045],[205,-638.672,1044.572],[206,-637.288,1040.565],[207,-637.303,1037.56],[208,-640.785,1035.363],[209,-647.692,1034.069],[210,-653.176,1033.107],[211,-654.447,1034.026],[212,-651.648,1035.905],[213,-639.287,1036.601]]],[[[191,-744.185,1186.641],[192,-751.324,1183.55],[193,-761.048,1179.938],[194,-770.472,1177.752],[195,-774.272,1177.087],[196,-775.008,1177.805],[197,-776.214,1180.357],[198,-776.834,1183.291],[199,-774.43,1185.738],[200,-763.95,1185.424],[201,-748.795,1185.665],[202,-731.813,1186.362],[203,-713.423,1187.256],[204,-698.215,1187.067],[205,-690.844,1185.206],[206,-688.547,1181.535],[207,-688.776,1178.452],[208,-693.724,1175.71],[209,-702.852,1173.559],[210,-709.953,1171.946],[211,-712.761,1172.227],[212,-711.29,1173.538],[213,-699.768,1173.867]]],[[[191,-686.651,-19.368],[192,-691.155,-13.169],[193,-699.218,-8.108],[194,-705.624,-2.113],[195,-706.986,2.073],[196,-704.881,5.876],[197,-701.931,10.184],[198,-699.023,13.345],[199,-695.085,14.232],[200,-689.235,8.954],[201,-679.221,2.462],[202,-667.396,-4.607],[203,-655.732,-14.368],[204,-646.956,-23.644],[205,-644.329,-29.822],[206,-645.508,-33.169],[207,-646.254,-32.059],[208,-648.555,-25.963],[209,-652.709,-16.758],[210,-655.998,-10.007],[211,-654.258,-3.579],[212,-648.239,1.962],[213,-634.012,5.369]]]]},{"line":1,"index":4,"letter":"s?","lo":225,"hi":240,"readings":[[21.94,0.214,225,309.58,0.4027895328011657],[22.12,0.504,225,317.01,0.40639054422731946],[22.68,0.332,224,318.37,0.4178159499461442],[23.4,0.333,223,315.12,0.43267559905052555],[23.92,0.635,222,309.11,0.4435050443481172],[24.02,1.47,223,306.0,0.4457045599113637],[23.92,1.185,225,304.84,0.4435311765137434],[23.87,0.848,227,306.37,0.4425387869901743],[23.69,0.506,229,312.13,0.43886085239923606],[23.44,0.242,231,319.55,0.43360047437890975],[23.42,0.187,231,324.44,0.4332013527415136],[23.84,0.173,230,323.52,0.44185180796256573],[24.56,0.19,227,317.6,0.4569292564528051],[25.32,0.21,223,313.21,0.47320371308635323],[26.04,0.403,220,310.65,0.4886094151787483],[26.81,0.502,217,304.36,0.5054445783649298]],"paths":[[[[225,-599.394,-45.187],[226,-608.56,-43.084],[227,-614.303,-33.961],[228,-615.912,-20.872],[229,-612.09,-8.815],[230,-607.924,-3.086],[231,-604.112,-0.418],[232,-602.949,4.156],[233,-605.399,6.075],[234,-609.802,4.93],[235,-614.449,4.877],[236,-617.114,9.864],[237,-617.391,18.216],[238,-619.638,26.767],[239,-622.714,35.649],[240,-622.508,44.889]]],[[[225,-600.247,-47.305],[226,-608.88,-43.871],[227,-613.955,-33.128],[228,-614.981,-18.72],[229,-611.18,-6.763],[230,-607.528,-2.197],[231,-604.474,-1.234],[232,-604.023,1.728],[233,-607.104,2.189],[234,-611.915,0.057],[235,-616.439,0.283],[236,-618.42,6.909],[237,-617.555,17.857],[238,-618.336,29.518],[239,-619.981,41.242],[240,-618.188,53.435]]],[[[225,-598.4,-42.72],[226,-608.374,-42.627],[227,-614.16,-33.621],[228,-615.275,-19.401],[229,-610.806,-5.92],[230,-606.54,0.019],[231,-602.995,2.101],[232,-602.526,5.111],[233,-606.216,4.213],[234,-611.912,0.064],[235,-617.228,-1.539],[236,-619.556,4.337],[237,-618.577,15.62],[238,-619.615,26.815],[239,-621.78,37.559],[240,-619.93,49.99]]],[[[225,-601.095,-49.41],[226,-610.841,-48.698],[227,-616.47,-39.149],[228,-617.385,-24.276],[229,-612.484,-9.704],[230,-607.634,-2.436],[231,-603.391,1.208],[232,-601.914,6.494],[233,-604.54,8.034],[234,-609.457,5.726],[235,-614.507,4.743],[236,-617.031,10.052],[237,-616.694,19.742],[238,-618.463,29.251],[239,-621.133,38.885],[240,-620.158,49.539]]],[[[225,-489.059,915.585],[226,-498.13,915.676],[227,-504.743,916.065],[228,-508.158,916.156],[229,-506.466,914.982],[230,-503.435,912.976],[231,-500.191,910.439],[232,-499.851,907.198],[233,-502.538,903.866],[234,-506.608,901.399],[235,-511.106,900.892],[236,-514.565,902.371],[237,-516.542,905.398],[238,-520.823,908.735],[239,-526.263,911.276],[240,-529.038,914.51]]],[[[225,-545.102,1054.723],[226,-554.604,1054.639],[227,-562.57,1054.47],[228,-567.723,1053.822],[229,-567.279,1052.101],[230,-564.5,1049.983],[231,-561.008,1047.557],[232,-560.553,1044.367],[233,-562.817,1041.221],[234,-566.28,1039.019],[235,-570.732,1038.532],[236,-575.188,1039.574],[237,-578.882,1041.831],[238,-584.983,1044.321],[239,-592.114,1046.049],[240,-596.703,1048.381]]],[[[225,-601.145,1193.86],[226,-611.077,1193.602],[227,-620.398,1192.875],[228,-627.288,1191.488],[229,-628.092,1189.221],[230,-625.565,1186.991],[231,-621.824,1184.675],[232,-621.255,1181.535],[233,-623.097,1178.576],[234,-625.952,1176.639],[235,-630.358,1176.172],[236,-635.812,1176.778],[237,-641.222,1178.263],[238,-649.142,1179.907],[239,-657.965,1180.821],[240,-664.367,1182.252]]],[[[225,-544.186,-22.446],[226,-553.509,-21.946],[227,-559.71,-17.623],[228,-562.464,-11.668],[229,-560.94,-7.809],[230,-559.31,-8.339],[231,-558.153,-11.12],[232,-560.11,-13.366],[233,-565.352,-16.996],[234,-571.667,-21.445],[235,-577.206,-23.475],[236,-580.227,-20.977],[237,-580.441,-15.242],[238,-582.403,-8.869],[239,-585.676,-2.872],[240,-585.433,3.915]]]]},{"line":1,"index":5,"letter":"o","lo":260,"hi":271,"readings":[[24.51,0.145,223,202.59,0.45601826695397824],[24.98,0.234,223,211.69,0.46583743718250253],[25.99,0.542,221,218.51,0.4874585083220156],[27.19,1.059,219,218.79,0.5136052714156538],[27.94,1.579,218,211.58,0.5304673813613502],[28.17,1.43,218,194.3,0.5355589572750685],[27.66,1.02,219,180.99,0.5241435801148847],[26.75,0.685,221,178.77,0.5040841356126394],[25.94,0.658,223,183.32,0.48649929016125815],[25.1,0.826,224,192.15,0.468444708972595],[24.73,2.285,225,203.2,0.46059064518374127],[24.93,1.761,224,207.37,0.4649162757918287]],"paths":[[[[260,-521.301,-35.861],[261,-533.262,-27.277],[262,-546.084,-8.974],[263,-551.461,15.312],[264,-545.691,33.19],[265,-528.462,39.085],[266,-512.469,30.605],[267,-505.289,15.274],[268,-505.502,0.771],[269,-509.986,-15.465],[270,-520.158,-25.139],[271,-525.628,-21.52]]],[[[260,-522.696,-38.92],[261,-533.722,-28.265],[262,-544.798,-6.335],[263,-548.528,21.024],[264,-542.292,39.598],[265,-525.676,44.285],[266,-511.361,32.719],[267,-505.996,13.872],[268,-507.263,-2.849],[269,-512.395,-20.608],[270,-522.193,-29.557],[271,-527.228,-24.963]]],[[[260,-521.547,-36.401],[261,-534.698,-30.359],[262,-548.298,-13.517],[263,-553.679,10.995],[264,-546.947,30.821],[265,-527.01,41.796],[266,-509.22,36.804],[267,-502.277,21.25],[268,-503.547,4.79],[269,-509.512,-14.453],[270,-521.063,-27.103],[271,-527.07,-24.622]]],[[[260,-523.075,-39.752],[261,-535.587,-32.269],[262,-548.496,-13.922],[263,-552.951,12.412],[264,-545.526,33.5],[265,-526.138,43.424],[266,-509.084,37.062],[267,-502.295,21.214],[268,-503.556,4.772],[269,-509.552,-14.539],[270,-521.239,-27.486],[271,-526.975,-24.417]]],[[[260,-403.879,911.395],[261,-416.985,910.696],[262,-433.037,910.091],[263,-444.101,908.683],[264,-443.449,907.098],[265,-428.46,907.218],[266,-410.375,907.64],[267,-399.232,907.358],[268,-396.003,907.18],[269,-397.012,907.324],[270,-405.013,908.171],[271,-410.97,907.927]]],[[[260,-466.116,1047.874],[261,-480.325,1046.667],[262,-498.763,1044.925],[263,-512.632,1042.113],[264,-513.741,1039.608],[265,-499.277,1039.449],[266,-480.011,1040.497],[267,-466.751,1041.302],[268,-461.624,1042.065],[269,-460.643,1043.159],[270,-467.765,1044.414],[271,-474.207,1043.945]]],[[[260,-528.353,1184.353],[261,-543.666,1182.637],[262,-564.489,1179.758],[263,-581.162,1175.543],[264,-584.034,1172.119],[265,-570.094,1171.679],[266,-549.647,1173.353],[267,-534.27,1175.247],[268,-527.246,1176.95],[269,-524.274,1178.994],[270,-530.517,1180.657],[271,-537.444,1179.964]]],[[[260,-470.284,-27.015],[261,-482.542,-21.425],[262,-496.318,-9.908],[263,-504.412,3.891],[264,-501.715,13.063],[265,-485.454,16.361],[266,-468.524,11.418],[267,-459.964,2.163],[268,-458.598,-5.845],[269,-461.074,-14.079],[270,-469.047,-17.196],[271,-474.33,-14.21]]]]},{"line":1,"index":6,"letter":"r","lo":282,"hi":304,"readings":[[23.18,0.143,230,155.94,0.4282479800680242],[23.58,0.196,231,162.33,0.4365651333790906],[24.16,1.318,231,163.47,0.44859388447250875],[24.66,1.029,232,164.25,0.4591818192641926],[25.09,0.736,232,165.96,0.46828894266532267],[25.49,0.575,232,165.39,0.47677049514638714],[25.81,0.231,230,161.14,0.483586040524021],[26.22,0.154,228,154.46,0.4925190219092217],[26.32,0.138,227,151.28,0.49462363477246546],[26.33,0.136,227,148.06,0.49488247210035546],[25.89,0.168,228,147.66,0.4853066718867172],[25.4,0.539,229,145.68,0.47476550436745935],[24.65,0.702,230,142.17,0.45896438691835656],[23.56,1.124,233,141.35,0.4359555719721438],[22.49,0.783,235,142.9,0.413947732093265],[21.53,0.518,238,143.93,0.3945245002547212],[20.71,0.351,240,147.29,0.3781264347792837],[20.15,0.194,241,152.82,0.3668694322617079],[19.92,0.156,244,155.46,0.36229458367052303],[20.27,0.342,244,148.21,0.3694143087216744],[20.76,0.577,242,133.18,0.3790429551705404],[21.33,0.5,241,111.99,0.3905434364653173],[20.89,0.584,250,117.71,0.38166754101336553]],"paths":[[[[282,-449.796,-28.441],[283,-456.417,-15.9],[284,-458.579,-0.101],[285,-460.096,13.453],[286,-462.018,25.528],[287,-462.013,35.585],[288,-460.55,38.596],[289,-458.332,40.765],[290,-456.558,40.558],[291,-454.165,39.204],[292,-450.744,33.219],[293,-445.888,25.416],[294,-439.015,10.972],[295,-431.456,-7.704],[296,-424.818,-23.298],[297,-417.335,-35.252],[298,-412.208,-42.864],[299,-410.343,-44.195],[300,-408.007,-39.324],[301,-402.461,-30.503],[302,-390.698,-21.652],[303,-371.219,-6.036],[304,-339.705,-8.024]]],[[[282,-446.781,-21.401],[283,-453.276,-8.706],[284,-455.241,7.339],[285,-456.54,21.195],[286,-458.288,33.493],[287,-458.033,43.931],[288,-455.783,48.452],[289,-452.286,53.04],[290,-450.164,53.484],[291,-447.649,52.371],[292,-445.388,44.256],[293,-441.65,34.343],[294,-436.012,17.516],[295,-430.268,-4.978],[296,-425.402,-24.708],[297,-419.557,-40.884],[298,-415.887,-52.595],[299,-415.275,-57.637],[300,-413.999,-55.865],[301,-408.705,-47.405],[302,-397.107,-38.559],[303,-378.522,-24.734],[304,-348.836,-31.949]]],[[[282,-448.943,-26.449],[283,-456.752,-16.668],[284,-459.401,-1.933],[285,-461.302,10.826],[286,-463.755,21.818],[287,-463.836,31.76],[288,-461.396,36.846],[289,-457.513,42.427],[290,-455.026,43.655],[291,-451.988,43.604],[292,-448.914,36.992],[293,-444.087,29.208],[294,-436.933,15.51],[295,-429.78,-3.858],[296,-423.981,-21.277],[297,-417.276,-35.101],[298,-413.221,-45.543],[299,-412.685,-50.578],[300,-411.3,-48.413],[301,-405.122,-37.706],[302,-391.625,-24.097],[303,-369.965,-2.824],[304,-335.955,1.801]]],[[[282,-452.695,-35.211],[283,-459.218,-22.316],[284,-460.725,-4.885],[285,-461.644,10.08],[286,-463.085,23.249],[287,-462.526,34.509],[288,-460.733,38.216],[289,-458.137,41.16],[290,-456.188,41.306],[291,-453.63,40.285],[292,-450.259,34.22],[293,-445.427,26.386],[294,-438.794,11.454],[295,-431.718,-8.303],[296,-425.495,-24.935],[297,-418.173,-37.376],[298,-413.163,-45.391],[299,-411.318,-46.853],[300,-408.624,-41.029],[301,-402.2,-29.795],[302,-389.038,-17.27],[303,-367.153,4.377],[304,-333.542,8.124]]],[[[282,-341.438,903.157],[283,-350.265,900.489],[284,-355.471,897.995],[285,-359.829,895.931],[286,-364.47,893.905],[287,-366.876,892.614],[288,-366.129,893.894],[289,-364.452,896.364],[290,-362.651,897.328],[291,-359.945,898.15],[292,-355.095,897.432],[293,-348.506,897.21],[294,-338.616,898.018],[295,-327.888,897.879],[296,-319.469,896.542],[297,-311.408,894.501],[298,-306.676,891.514],[299,-306.031,887.607],[300,-305.347,883.705],[301,-300.788,883.017],[302,-289.96,883.622],[303,-273.023,882.342],[304,-237.222,867.253]]],[[[282,-400.488,1041.045],[283,-410.28,1037.96],[284,-416.865,1034.855],[285,-422.423,1032.246],[286,-428.083,1029.748],[287,-431.43,1028.012],[288,-431.432,1028.933],[289,-430.727,1030.928],[290,-429.154,1031.78],[291,-426.477,1032.588],[292,-420.586,1032.379],[293,-412.839,1032.714],[294,-401.185,1034.345],[295,-387.833,1035.381],[296,-376.84,1035.137],[297,-366.458,1034.034],[298,-359.729,1031.819],[299,-357.695,1028.43],[300,-356.441,1024.734],[301,-352.767,1023.723],[302,-343.125,1023.885],[303,-327.591,1022.064],[304,-290.709,1007.392]]],[[[282,-459.538,1178.933],[283,-470.295,1175.431],[284,-478.26,1171.715],[285,-485.017,1168.562],[286,-491.697,1165.591],[287,-495.984,1163.411],[288,-496.735,1163.972],[289,-497.003,1165.493],[290,-495.657,1166.231],[291,-493.008,1167.026],[292,-486.077,1167.327],[293,-477.171,1168.218],[294,-463.755,1170.672],[295,-447.777,1172.882],[296,-434.211,1173.732],[297,-421.507,1173.568],[298,-412.782,1172.124],[299,-409.358,1169.252],[300,-407.535,1165.764],[301,-404.746,1164.429],[302,-396.29,1164.147],[303,-382.158,1161.787],[304,-344.196,1147.532]]],[[[282,-404.935,-21.427],[283,-413.792,-16.004],[284,-418.581,-8.68],[285,-422.325,-2.034],[286,-426.369,3.913],[287,-427.81,9.582],[288,-424.961,14.448],[289,-420.225,20.395],[290,-416.925,22.944],[291,-413.035,24.574],[292,-409.103,21.282],[293,-403.247,17.49],[294,-394.126,11.035],[295,-385.082,0.93],[296,-378.331,-8.739],[297,-371.65,-17.196],[298,-368.206,-24.239],[299,-368.848,-28.83],[300,-369.296,-30.217],[301,-364.658,-25.913],[302,-353.225,-20.531],[303,-336.317,-14.408],[304,-306.469,-18.684]]]]},{"line":2,"index":1,"letter":"g","lo":333,"hi":366,"readings":[[27.31,0.201,188,588.56,0.5163416176290382],[27.36,1.328,190,599.39,0.517563367931365],[27.86,1.48,194,605.29,0.5286068139421348],[28.89,1.221,198,604.65,0.5518881629708023],[29.85,0.985,200,601.18,0.5738552362077931],[30.45,1.091,199,597.15,0.587954631232806],[30.81,1.022,198,592.72,0.5962588668559087],[30.79,0.812,197,586.37,0.5959012382652669],[30.3,0.634,194,579.44,0.5843357244370797],[29.6,0.701,196,573.77,0.5681827133385113],[29.17,0.462,200,568.65,0.5582196755679989],[28.88,0.309,207,565.3,0.5515405285422951],[28.43,0.274,212,562.61,0.5412935374987462],[27.82,0.395,209,560.69,0.5276336047967087],[27.53,0.782,209,559.61,0.5213377553493418],[27.36,0.448,205,562.23,0.5175203137212125],[27.32,0.278,205,565.64,0.5165584361185682],[27.35,0.289,205,568.06,0.5171640227274468],[27.41,0.187,208,568.17,0.5186171069916105],[27.47,0.145,209,566.65,0.5198854899643529],[27.44,0.208,207,566.99,0.5193366364578395],[27.44,1.135,207,570.42,0.5193302406908593],[27.66,2.033,199,574.71,0.5241082876870177],[27.94,2.548,184,582.05,0.5302714257997149],[28.43,2.987,165,591.22,0.5413689769836845],[29.0,2.628,162,602.0,0.5543258848771125],[29.53,1.702,162,610.27,0.566494188186503],[30.28,1.137,164,613.43,0.5839481494718323],[31.08,1.647,165,617.76,0.6027528060887746],[31.74,2.07,169,621.96,0.6184717260830042],[32.16,1.772,171,623.38,0.6287052416844711],[32.29,1.194,164,620.28,0.6318266831223394],[32.15,1.761,171,614.79,0.6285552753629153],[32.19,0.889,163,607.38,0.6294546320942404]],"paths":[[[[333,-922.285,-34.524],[334,-934.127,-34.947],[335,-942.946,-26.964],[336,-946.301,-7.258],[337,-945.514,11.769],[338,-942.56,24.324],[339,-938.532,31.838],[340,-932.085,31.655],[341,-924.383,21.484],[342,-917.289,7.203],[343,-911.645,-2.639],[344,-907.829,-9.245],[345,-904.161,-19.179],[346,-900.205,-31.66],[347,-898.483,-38.206],[348,-900.834,-42.481],[349,-904.146,-43.507],[350,-906.55,-42.711],[351,-906.221,-40.022],[352,-904.158,-37.391],[353,-903.517,-36.195],[354,-905.55,-33.503],[355,-909.299,-26.588],[356,-916.207,-18.354],[357,-925.961,-6.515],[358,-938.034,5.599],[359,-947.942,15.723],[360,-953.354,29.688],[361,-959.472,44.878],[362,-965.338,56.594],[363,-968.598,62.702],[364,-966.916,63.177],[365,-961.326,60.473],[366,-951.7,64.784]]],[[[333,-923.774,-37.407],[334,-934.883,-36.409],[335,-942.884,-26.846],[336,-945.481,-5.772],[337,-944.133,14.175],[338,-940.948,27.066],[339,-936.904,34.57],[340,-930.809,33.796],[341,-923.818,22.451],[342,-917.468,6.889],[343,-912.164,-3.568],[344,-908.565,-10.578],[345,-905.139,-20.985],[346,-901.538,-34.186],[347,-899.858,-40.843],[348,-902.044,-44.817],[349,-905.203,-45.552],[350,-907.527,-44.601],[351,-907.377,-42.252],[352,-905.586,-40.138],[353,-905.205,-39.446],[354,-907.509,-37.274],[355,-911.385,-30.568],[356,-918.271,-22.247],[357,-927.682,-9.694],[358,-939.046,3.773],[359,-948.133,15.387],[360,-952.631,30.926],[361,-957.683,47.846],[362,-962.396,61.352],[363,-964.657,68.97],[364,-962.589,70.026],[365,-957.449,66.641],[366,-948.845,69.32]]],[[[333,-922.234,-34.425],[334,-935.637,-37.865],[335,-945.361,-31.531],[336,-948.865,-11.905],[337,-947.774,7.83],[338,-944.326,21.321],[339,-939.637,29.985],[340,-932.05,31.713],[341,-922.993,23.863],[342,-914.78,11.618],[343,-908.089,3.731],[344,-903.605,-1.586],[345,-899.372,-10.332],[346,-895.047,-21.884],[347,-893.049,-27.783],[348,-895.721,-32.601],[349,-899.55,-34.61],[350,-902.362,-34.613],[351,-902.2,-32.268],[352,-900.056,-29.501],[353,-899.641,-28.733],[354,-902.498,-27.624],[355,-907.231,-22.643],[356,-915.657,-17.317],[357,-927.245,-8.886],[358,-941.376,-0.43],[359,-952.843,7.072],[360,-958.992,20.032],[361,-966.132,33.83],[362,-972.879,44.402],[363,-976.289,50.469],[364,-973.8,52.281],[365,-967.109,51.273],[366,-956.527,57.116]]],[[[333,-924.076,-37.991],[334,-937.117,-40.725],[335,-946.258,-33.228],[336,-948.593,-11.411],[337,-946.383,10.255],[338,-942.205,24.927],[339,-937.175,34.114],[340,-929.991,35.169],[341,-922.156,25.295],[342,-915.344,10.626],[343,-909.806,0.655],[344,-906.069,-6.054],[345,-902.759,-16.588],[346,-899.351,-30.041],[347,-897.935,-37.155],[348,-900.833,-42.478],[349,-904.554,-44.297],[350,-907.148,-43.867],[351,-906.617,-40.785],[352,-904.181,-37.435],[353,-903.426,-36.02],[354,-905.529,-33.462],[355,-909.203,-26.406],[356,-916.275,-18.482],[357,-926.226,-7.005],[358,-938.737,4.331],[359,-949.01,13.837],[360,-954.042,28.51],[361,-959.815,44.31],[362,-965.566,56.225],[363,-968.777,62.417],[364,-966.818,63.332],[365,-960.719,61.439],[366,-949.683,67.989]]],[[[333,-796.993,873.673],[334,-808.471,873.966],[335,-819.642,875.502],[336,-829.166,876.816],[337,-835.235,877.862],[338,-837.226,878.325],[339,-836.456,878.769],[340,-830.497,879.67],[341,-819.527,880.874],[342,-807.832,881.954],[343,-799.955,884.359],[344,-794.717,885.963],[345,-788.715,887.703],[346,-781.575,888.627],[347,-778.682,890.212],[348,-780.129,891.044],[349,-782.962,890.709],[350,-785.229,889.924],[351,-784.904,887.9],[352,-782.927,886.005],[353,-781.757,883.545],[354,-782.883,879.102],[355,-786.728,874.526],[356,-793.784,869.287],[357,-804.957,864.802],[358,-819.28,861.973],[359,-831.994,861.403],[360,-842.828,862.84],[361,-855.238,863.993],[362,-867.018,866.236],[363,-874.91,870.084],[364,-875.439,873.844],[365,-869.069,874.553],[366,-859.656,870.79]]],[[[333,-865.812,1006.954],[334,-877.418,1007.181],[335,-889.742,1008.115],[336,-901.644,1008.144],[337,-909.894,1007.962],[338,-913.252,1007.631],[339,-913.275,1007.605],[340,-907.283,1008.526],[341,-895.205,1010.384],[342,-881.933,1012.373],[343,-873.068,1015.334],[344,-867.16,1017.31],[345,-860.119,1019.618],[346,-851.574,1021.293],[347,-848.025,1023.222],[348,-849.071,1024.262],[349,-851.803,1023.979],[350,-854.134,1023.161],[351,-853.962,1021.057],[352,-852.118,1019.093],[353,-850.891,1016.664],[354,-852.016,1012.221],[355,-856.361,1007.384],[356,-864.056,1001.808],[357,-876.369,996.712],[358,-892.003,993.165],[359,-905.929,991.916],[360,-918.468,992.373],[361,-932.672,992.46],[362,-945.918,993.809],[363,-954.748,997.072],[364,-955.561,1000.653],[365,-948.893,1001.549],[366,-939.562,997.734]]],[[[333,-934.631,1140.236],[334,-946.365,1140.396],[335,-959.841,1140.727],[336,-974.122,1139.471],[337,-984.553,1138.063],[338,-989.278,1136.937],[339,-990.095,1136.441],[340,-984.068,1137.383],[341,-970.882,1139.895],[342,-956.035,1142.791],[343,-946.181,1146.309],[344,-939.603,1148.657],[345,-931.524,1151.532],[346,-921.572,1153.959],[347,-917.367,1156.232],[348,-918.014,1157.479],[349,-920.645,1157.249],[350,-923.039,1156.398],[351,-923.02,1154.215],[352,-921.309,1152.182],[353,-920.024,1149.783],[354,-921.148,1145.34],[355,-925.993,1140.242],[356,-934.328,1134.329],[357,-947.781,1128.623],[358,-964.727,1124.357],[359,-979.864,1122.429],[360,-994.108,1121.905],[361,-1010.106,1120.928],[362,-1024.818,1121.381],[363,-1034.586,1124.059],[364,-1035.682,1127.462],[365,-1028.717,1128.546],[366,-1019.468,1124.679]]],[[[333,-884.091,-12.355],[334,-895.935,-12.958],[335,-905.788,-8.471],[336,-912.437,2.3],[337,-915.331,12.563],[338,-915.219,19.023],[339,-913.096,22.696],[340,-906.892,22.13],[341,-897.3,16.029],[342,-887.582,7.685],[343,-879.877,2.467],[344,-874.764,-1.096],[345,-869.229,-6.447],[346,-863.303,-13.523],[347,-860.394,-16.948],[348,-861.964,-19.174],[349,-865.254,-20.019],[350,-868.083,-20.133],[351,-868.908,-19.876],[352,-868.063,-19.765],[353,-868.52,-20.611],[354,-872.273,-21.228],[355,-878.428,-19.488],[356,-888.062,-17.079],[357,-901.002,-12.214],[358,-915.98,-6.419],[359,-928.072,-1.003],[360,-936.302,7.086],[361,-945.718,15.895],[362,-953.942,23.219],[363,-957.929,27.869],[364,-955.75,29.047],[365,-949.729,27.121],[366,-942.634,27.385]]]]},{"line":2,"index":2,"letter":"e","lo":384,"hi":399,"readings":[[28.22,0.18,230,512.69,0.536633533343582],[27.86,0.51,213,505.07,0.52849566729008],[27.29,0.725,203,497.93,0.5159551783807536],[26.67,0.503,210,489.36,0.5023587121426611],[26.22,0.806,242,485.11,0.49254890190884215],[25.86,0.768,242,488.4,0.484671425308973],[25.86,0.74,245,493.27,0.48472622300238843],[26.09,0.825,232,499.64,0.489595858925785],[26.7,0.868,208,507.2,0.5029675273453035],[27.92,0.968,225,512.53,0.5298634078553142],[29.11,1.65,233,513.64,0.5567292966733063],[29.66,2.349,230,508.95,0.569474080301514],[29.58,1.389,228,504.41,0.5676745377446586],[29.45,1.191,228,501.11,0.5645653622922276],[29.66,0.74,196,492.33,0.5694553776115057],[29.77,0.465,173,476.73,0.572103402598977]],"paths":[[[[384,-828.394,14.628],[385,-819.529,7.922],[386,-809.749,-1.434],[387,-798.432,-12.317],[388,-792.992,-22.149],[389,-795.438,-30.561],[390,-801.514,-32.997],[391,-810.647,-32.3],[392,-822.535,-24.018],[393,-833.823,-3.441],[394,-839.506,17.611],[395,-837.04,26.801],[396,-833.648,22.957],[397,-831.072,18.478],[398,-823.288,21.739],[399,-805.035,29.079]]],[[[384,-828.827,13.823],[385,-820.658,5.786],[386,-811.861,-5.528],[387,-801.478,-18.381],[388,-796.306,-28.877],[389,-798.61,-37.104],[390,-804.125,-38.384],[391,-812.333,-35.743],[392,-822.964,-24.87],[393,-832.576,-1.087],[394,-836.693,22.663],[395,-833.547,32.934],[396,-830.067,29.264],[397,-827.492,24.82],[398,-819.729,27.988],[399,-802.966,32.696]]],[[[384,-831.495,8.851],[385,-821.363,4.452],[386,-810.528,-2.943],[387,-797.922,-11.302],[388,-791.69,-19.505],[389,-794.461,-28.544],[390,-801.012,-31.961],[391,-810.762,-32.534],[392,-823.525,-25.986],[393,-835.539,-6.679],[394,-841.357,14.285],[395,-837.964,25.179],[396,-833.518,23.185],[397,-830.163,20.089],[398,-820.758,26.181],[399,-800.37,37.233]]],[[[384,-828.587,14.269],[385,-819.258,8.436],[386,-809.154,-0.281],[387,-797.497,-10.457],[388,-792.207,-20.554],[389,-795.455,-30.596],[390,-802.232,-34.477],[391,-812.126,-35.321],[392,-824.562,-28.049],[393,-835.594,-6.782],[394,-840.468,15.883],[395,-837.097,26.701],[396,-833.545,23.137],[397,-830.955,18.685],[398,-822.064,23.888],[399,-801.352,35.517]]],[[[384,-723.99,863.745],[385,-713.464,864.311],[386,-701.033,863.652],[387,-687.154,863.735],[388,-679.915,865.501],[389,-680.636,866.621],[390,-686.428,868.5],[391,-696.098,871.26],[392,-710.253,873.706],[393,-727.564,875.827],[394,-740.701,877.843],[395,-742.534,880.173],[396,-738.851,882.979],[397,-735.491,885.149],[398,-729.864,887.13],[399,-713.573,883.979]]],[[[384,-794.918,995.917],[385,-783.552,996.93],[386,-769.811,996.955],[387,-754.489,997.772],[388,-746.194,1000.064],[389,-746.057,1001.602],[390,-751.856,1003.478],[391,-762.056,1005.981],[392,-777.653,1007.711],[393,-797.794,1008.371],[394,-813.665,1008.902],[395,-816.762,1010.519],[396,-812.902,1013.425],[397,-809.235,1015.77],[398,-804.091,1017.477],[399,-788.06,1014.177]]],[[[384,-865.845,1128.088],[385,-853.64,1129.548],[386,-838.589,1130.258],[387,-821.824,1131.81],[388,-812.473,1134.626],[389,-811.479,1136.584],[390,-817.284,1138.457],[391,-828.015,1140.701],[392,-845.053,1141.716],[393,-868.024,1140.914],[394,-886.629,1139.96],[395,-890.991,1140.865],[396,-886.953,1143.872],[397,-882.979,1146.39],[398,-878.318,1147.825],[399,-862.547,1144.376]]],[[[384,-818.362,-9.605],[385,-807.993,-13.177],[386,-796.681,-19.034],[387,-783.493,-25.507],[388,-775.802,-30.176],[389,-776.285,-33.97],[390,-781.137,-33.885],[391,-789.227,-31.477],[392,-801.384,-24.894],[393,-815.411,-11.619],[394,-824.53,1.582],[395,-823.486,7.674],[396,-818.647,6.455],[397,-814.697,4.555],[398,-807.441,6.639],[399,-792.766,7.598]]]]},{"line":2,"index":3,"letter":"o","lo":413,"hi":426,"readings":[[27.21,0.147,236,403.93,0.5141927827728277],[27.3,0.166,235,410.75,0.5161892182877712],[28.3,0.788,233,413.4,0.5384632913675125],[29.42,1.014,229,413.58,0.5639521932239975],[30.38,1.363,226,407.09,0.5861332095561299],[30.72,1.309,223,399.6,0.5942339346015769],[30.48,1.05,221,391.65,0.5885211898829135],[29.87,1.058,221,384.23,0.5743468820224387],[29.4,0.725,223,378.18,0.5634847029936776],[29.04,0.631,224,373.59,0.5551530842436231],[28.51,0.767,227,377.26,0.5432875815225431],[28.21,1.221,229,383.77,0.5364002948238292],[28.09,1.403,230,390.63,0.533669545561021],[28.21,0.598,231,395.76,0.5364031546300168]],"paths":[[[[413,-720.297,-22.818],[414,-728.266,-22.659],[415,-735.512,-5.76],[416,-740.268,13.177],[417,-737.111,29.409],[418,-731.982,33.114],[419,-726.696,23.155],[420,-719.778,8.226],[421,-711.438,1.031],[422,-705.087,-4.682],[423,-705.085,-10.962],[424,-709.241,-14.306],[425,-715.134,-15.602],[426,-719.63,-11.323]]],[[[413,-723.471,-28.99],[414,-730.816,-27.599],[415,-736.534,-7.658],[416,-739.442,14.642],[417,-734.821,33.316],[418,-728.99,38.15],[419,-723.558,28.487],[420,-717.385,12.393],[421,-710.328,3.001],[422,-704.895,-4.336],[423,-705.989,-12.626],[424,-710.61,-16.859],[425,-716.498,-18.157],[426,-720.938,-13.763]]],[[[413,-722.969,-28.015],[414,-731.853,-29.608],[415,-739.383,-12.948],[416,-743.945,6.658],[417,-739.375,25.546],[418,-732.513,32.221],[419,-725.223,25.659],[420,-716.771,13.462],[421,-707.724,7.622],[422,-700.837,2.972],[423,-701.992,-5.269],[424,-707.545,-11.146],[425,-714.68,-14.751],[426,-720.209,-12.403]]],[[[413,-721.698,-25.542],[414,-730.443,-26.877],[415,-737.375,-9.22],[416,-741.462,11.06],[417,-736.931,29.715],[418,-730.942,34.864],[419,-725.604,25.011],[420,-718.822,9.891],[421,-710.064,3.468],[422,-703.431,-1.7],[423,-703.929,-8.835],[424,-708.795,-13.475],[425,-715.409,-16.116],[426,-720.124,-12.245]]],[[[413,-614.163,878.861],[414,-622.062,879.365],[415,-634.432,880.493],[416,-646.057,882.22],[417,-649.984,884.398],[418,-647.509,887.183],[419,-639.729,891.526],[420,-627.948,894.341],[421,-616.825,893.517],[422,-608.42,893.008],[423,-605.488,890.093],[424,-607.887,887.808],[425,-612.916,886.517],[426,-618.203,884.689]]],[[[413,-682.755,1012.26],[414,-690.864,1012.655],[415,-705.547,1012.564],[416,-719.74,1012.875],[417,-725.835,1013.807],[418,-724.135,1016.134],[419,-715.81,1020.8],[420,-702.655,1024.413],[421,-690.462,1024.198],[422,-681.226,1024.154],[423,-677.096,1021.898],[424,-678.791,1019.993],[425,-683.539,1018.851],[426,-689.106,1016.873]]],[[[413,-751.347,1145.658],[414,-759.667,1145.945],[415,-776.662,1144.634],[416,-793.423,1143.53],[417,-801.686,1143.216],[418,-800.762,1145.085],[419,-791.89,1150.074],[420,-777.362,1154.486],[421,-764.099,1154.879],[422,-754.032,1155.3],[423,-748.704,1153.702],[424,-749.695,1152.177],[425,-754.162,1151.186],[426,-760.01,1149.057]]],[[[413,-703.937,-23.455],[414,-711.351,-22.343],[415,-720.895,-11.067],[416,-728.361,1.838],[417,-727.643,13.109],[418,-722.06,17.359],[419,-712.562,14.719],[420,-701.346,7.866],[421,-692.219,2.686],[422,-685.144,-1.211],[423,-685.223,-6.856],[424,-689.518,-9.991],[425,-695.373,-11.025],[426,-701.138,-9.303]]]]},{"line":2,"index":4,"letter":"m","lo":437,"hi":467,"readings":[[27.41,0.136,239,334.83,0.5185514400950495],[27.62,0.151,240,339.79,0.5231643229704682],[28.19,1.424,241,345.09,0.5360068779562084],[28.7,1.949,242,350.81,0.5474760560514068],[29.04,1.373,242,353.67,0.5551197987606487],[29.43,0.435,240,349.46,0.5641869126876117],[29.69,0.178,238,344.3,0.5700624854912337],[29.51,0.138,238,344.77,0.5659641240776385],[29.07,0.523,238,342.46,0.555885768522477],[28.42,0.75,240,337.42,0.5412004701768847],[27.74,0.761,241,330.73,0.5259315021307199],[26.95,0.592,242,322.94,0.5083802478413841],[26.31,0.555,244,318.04,0.49439523765843335],[26.05,0.272,246,324.0,0.48889378622971774],[26.13,0.482,248,330.76,0.49057002202265554],[26.5,1.077,249,335.08,0.49861029817220925],[26.96,1.009,249,337.69,0.508576428618047],[27.12,0.646,249,337.53,0.5121545044955216],[27.44,0.234,246,332.45,0.5191911373997651],[27.41,0.189,245,326.8,0.5185780653808294],[27.0,0.722,244,319.51,0.5095512633279594],[26.65,0.923,243,309.18,0.5017908198003495],[26.33,0.528,242,300.41,0.49484116858878546],[25.94,0.305,243,296.28,0.4864044151802573],[25.44,0.225,245,296.51,0.47560324818810623],[25.32,0.206,248,301.59,0.47310257792198884],[25.76,0.563,248,306.22,0.48253493058775015],[26.43,1.394,248,308.84,0.4970399223446191],[27.15,1.528,248,310.37,0.512861150136891],[27.74,1.47,248,309.09,0.5259218856584682],[28.19,0.785,245,304.81,0.5360777524679504]],"paths":[[[[437,-645.683,-13.876],[438,-649.275,-5.98],[439,-654.211,8.869],[440,-659.092,22.482],[441,-660.849,32.238],[442,-658.144,38.462],[443,-655.911,38.961],[444,-657.188,33.58],[445,-654.867,23.581],[446,-648.305,11.147],[447,-639.357,-1.229],[448,-628.748,-15.943],[449,-620.12,-25.431],[450,-622.145,-24.245],[451,-626.784,-17.835],[452,-630.65,-7.207],[453,-633.545,3.856],[454,-633.3,8.074],[455,-632.101,8.44],[456,-628.642,3.526],[457,-621.648,-7.361],[458,-612.249,-18.381],[459,-603.415,-26.745],[460,-597.143,-32.962],[461,-593.383,-38.609],[462,-595.193,-35.0],[463,-599.902,-23.035],[464,-603.55,-7.353],[465,-605.641,9.854],[466,-604.078,24.681],[467,-600.799,33.44]]],[[[437,-642.909,-8.525],[438,-646.607,-0.88],[439,-651.089,14.694],[440,-655.561,28.933],[441,-657.195,38.82],[442,-653.797,46.167],[443,-650.616,48.249],[444,-651.851,43.011],[445,-650.131,32.101],[446,-644.835,17.559],[447,-637.288,2.705],[448,-628.127,-14.721],[449,-620.862,-26.931],[450,-623.799,-27.629],[451,-628.805,-21.955],[452,-632.636,-11.189],[453,-635.278,0.449],[454,-635.024,4.707],[455,-632.78,7.132],[456,-628.919,2.991],[457,-622.264,-8.57],[458,-613.068,-20.013],[459,-604.614,-29.168],[460,-599.096,-36.977],[461,-596.372,-44.893],[462,-598.912,-42.862],[463,-603.562,-30.62],[464,-606.89,-14.075],[465,-608.678,3.933],[466,-607.056,19.02],[467,-603.428,28.536]]],[[[437,-645.547,-13.614],[438,-650.307,-7.953],[439,-656.455,4.683],[440,-662.669,15.949],[441,-665.26,24.291],[442,-661.665,32.222],[443,-658.012,35.274],[444,-659.175,30.07],[445,-656.348,20.917],[446,-649.037,9.794],[447,-639.179,-0.889],[448,-627.52,-13.528],[449,-618.525,-22.205],[450,-622.066,-24.085],[451,-628.19,-20.703],[452,-633.055,-12.029],[453,-636.593,-2.136],[454,-636.438,1.948],[455,-633.845,5.081],[456,-629.042,2.755],[457,-620.651,-5.403],[458,-609.304,-12.51],[459,-598.996,-17.816],[460,-592.34,-23.088],[461,-589.131,-29.67],[462,-592.253,-28.787],[463,-597.898,-18.883],[464,-602.111,-4.458],[465,-604.665,11.758],[466,-603.165,26.417],[467,-599.106,36.598]]],[[[437,-648.095,-18.527],[438,-651.628,-10.476],[439,-656.263,5.04],[440,-660.929,19.128],[441,-662.357,29.521],[442,-659.012,36.924],[443,-656.483,37.957],[444,-658.19,31.811],[445,-656.159,21.256],[446,-649.593,8.767],[447,-640.432,-3.272],[448,-629.629,-17.677],[449,-620.76,-26.725],[450,-622.969,-25.931],[451,-627.713,-19.729],[452,-631.351,-8.611],[453,-633.893,3.172],[454,-633.382,7.914],[455,-631.989,8.657],[456,-628.434,3.927],[457,-621.373,-6.821],[458,-611.686,-17.257],[459,-602.498,-24.892],[460,-596.049,-30.712],[461,-592.367,-36.474],[462,-594.195,-32.892],[463,-598.615,-20.368],[464,-601.629,-3.489],[465,-602.846,15.303],[466,-600.196,32.063],[467,-595.988,42.415]]],[[[437,-543.337,872.091],[438,-548.701,869.324],[439,-557.588,866.451],[440,-566.285,863.585],[441,-570.907,861.326],[442,-570.829,862.36],[443,-569.646,865.3],[444,-569.158,866.465],[445,-563.504,867.648],[446,-552.924,868.198],[447,-540.323,868.512],[448,-525.85,869.125],[449,-514.881,868.153],[450,-516.76,864.273],[451,-522.487,860.817],[452,-528.641,858.204],[453,-534.205,856.399],[454,-535.052,855.679],[455,-534.578,859.309],[456,-530.253,862.331],[457,-520.707,864.849],[458,-509.038,868.28],[459,-498.55,870.415],[460,-490.931,870.187],[461,-485.855,868.107],[462,-488.155,864.339],[463,-495.199,861.636],[464,-502.373,859.381],[465,-508.801,856.908],[466,-511.381,854.647],[467,-511.063,854.751]]],[[[437,-612.388,1005.252],[438,-618.235,1002.234],[439,-628.451,998.657],[440,-638.318,995.157],[441,-643.71,992.474],[442,-644.535,993.002],[443,-643.933,995.613],[444,-643.04,997.008],[445,-636.383,998.754],[446,-624.319,1000.118],[447,-610.145,1001.271],[448,-593.827,1002.838],[449,-581.36,1002.617],[450,-582.642,999.03],[451,-588.551,995.485],[452,-595.573,992.443],[453,-602.202,990.101],[454,-603.429,989.188],[455,-603.696,992.436],[456,-599.307,995.491],[457,-588.809,998.499],[458,-576.312,1002.347],[459,-565.077,1004.855],[460,-556.542,1005.076],[461,-550.28,1003.566],[462,-552.304,999.931],[463,-560.387,996.731],[464,-569.137,993.704],[465,-577.253,990.379],[466,-581.202,987.406],[467,-581.933,986.953]]],[[[437,-681.439,1138.414],[438,-687.769,1135.144],[439,-699.314,1130.863],[440,-710.351,1126.73],[441,-716.513,1123.622],[442,-718.242,1123.644],[443,-718.219,1125.926],[444,-716.923,1127.55],[445,-709.263,1129.859],[446,-695.714,1132.037],[447,-679.967,1134.03],[448,-661.804,1136.551],[449,-647.838,1137.081],[450,-648.524,1133.788],[451,-654.615,1130.154],[452,-662.506,1126.682],[453,-670.2,1123.804],[454,-671.807,1122.696],[455,-672.814,1125.562],[456,-668.361,1128.651],[457,-656.91,1132.148],[458,-643.586,1136.415],[459,-631.604,1139.295],[460,-622.153,1139.966],[461,-614.705,1139.026],[462,-616.452,1135.522],[463,-625.575,1131.825],[464,-635.901,1128.026],[465,-645.705,1123.849],[466,-651.023,1120.166],[467,-652.804,1119.155]]],[[[437,-631.648,-12.395],[438,-637.673,-9.389],[439,-646.456,-2.249],[440,-655.084,4.219],[441,-659.666,8.783],[442,-657.475,14.063],[443,-653.42,17.744],[444,-652.415,16.429],[445,-647.022,12.107],[446,-637.537,5.458],[447,-626.051,-1.513],[448,-612.548,-9.664],[449,-602.846,-16.076],[450,-606.729,-18.298],[451,-613.817,-16.988],[452,-620.562,-12.559],[453,-626.172,-7.233],[454,-626.98,-5.17],[455,-623.952,-1.45],[456,-618.046,-1.626],[457,-607.958,-6.079],[458,-595.188,-9.966],[459,-584.205,-13.511],[460,-577.351,-17.857],[461,-573.998,-23.437],[462,-578.314,-24.908],[463,-586.307,-20.447],[464,-593.874,-13.473],[465,-600.575,-5.854],[466,-603.402,0.382],[467,-602.237,5.173]]]]},{"line":2,"index":5,"letter":"e","lo":483,"hi":498,"readings":[[27.49,0.134,254,245.91,0.5203497163411647],[26.98,0.273,246,238.55,0.5090607366360262],[26.4,0.444,253,228.78,0.496327113567504],[26.01,0.756,255,226.14,0.4878720338670789],[25.45,0.797,255,233.37,0.47580465618499324],[25.11,0.603,256,239.83,0.4686150173668434],[25.0,0.297,256,244.09,0.46624424535582776],[25.22,0.172,256,247.75,0.4710487195913431],[25.96,0.211,255,250.81,0.4869123017622014],[26.92,0.7,253,253.4,0.50771599717522],[27.9,1.15,252,257.47,0.5295834473000546],[28.73,0.993,251,259.13,0.5480978584999584],[29.28,1.037,260,287.72,0.5607475183750615],[29.45,0.64,259,277.77,0.5646999351947838],[29.01,0.793,261,263.87,0.5546209029493799],[28.96,0.98,114,240.53,0.5534360770795118]],"paths":[[[[483,-542.916,6.33],[484,-533.484,-2.253],[485,-522.093,-13.849],[486,-519.809,-24.824],[487,-525.342,-36.527],[488,-530.691,-43.569],[489,-534.18,-45.067],[490,-538.754,-40.665],[491,-545.544,-28.211],[492,-551.688,-10.408],[493,-558.093,9.455],[494,-560.954,26.441],[495,-552.527,43.529],[496,-542.672,46.992],[497,-524.558,45.222],[498,-488.33,67.402]]],[[[483,-542.129,7.842],[484,-533.94,-3.149],[485,-523.662,-17.01],[486,-521.447,-28.183],[487,-527.201,-40.434],[488,-532.58,-47.6],[489,-536.11,-49.207],[490,-540.307,-43.961],[491,-545.857,-28.853],[492,-550.532,-8.131],[493,-555.384,14.571],[494,-556.943,33.759],[495,-548.829,50.123],[496,-539.147,53.235],[497,-523.603,46.944],[498,-492.398,60.053]]],[[[483,-543.552,5.107],[484,-533.205,-1.705],[485,-520.418,-10.474],[486,-517.497,-20.085],[487,-524.129,-33.978],[488,-530.408,-42.965],[489,-534.576,-45.917],[490,-539.656,-42.58],[491,-546.648,-30.478],[492,-553.005,-13.002],[493,-559.988,5.877],[494,-563.092,22.54],[495,-554.269,40.423],[496,-542.668,47.0],[497,-523.119,47.816],[498,-485.553,72.421]]],[[[483,-543.165,5.852],[484,-533.274,-1.841],[485,-521.438,-12.529],[486,-519.558,-24.309],[487,-526.293,-38.526],[488,-532.533,-47.501],[489,-536.428,-49.889],[490,-541.183,-45.82],[491,-547.929,-33.109],[492,-553.714,-14.399],[493,-559.72,6.384],[494,-561.999,24.533],[495,-551.773,44.874],[496,-540.644,50.583],[497,-520.691,52.194],[498,-479.419,83.503]]],[[[483,-441.548,845.974],[484,-430.01,846.099],[485,-416.025,847.254],[486,-411.242,849.404],[487,-414.09,849.82],[488,-417.886,849.959],[489,-421.017,849.465],[490,-426.304,849.051],[491,-435.454,849.222],[492,-445.68,848.724],[493,-457.371,847.464],[494,-465.416,846.362],[495,-454.782,829.269],[496,-446.448,829.721],[497,-427.78,827.395],[498,-398.434,817.275]]],[[[483,-510.788,979.038],[484,-498.059,979.775],[485,-482.712,981.615],[486,-477.013,984.216],[487,-478.538,985.27],[488,-481.536,985.785],[489,-484.402,985.414],[490,-490.224,984.75],[491,-501.12,984.085],[492,-513.586,982.472],[493,-527.572,980.023],[494,-537.512,977.9],[495,-528.146,960.103],[496,-520.206,960.334],[497,-500.533,958.571],[498,-471.068,948.517]]],[[[483,-580.027,1112.101],[484,-566.109,1113.451],[485,-549.399,1115.976],[486,-542.784,1119.028],[487,-542.985,1120.719],[488,-545.186,1121.611],[489,-547.788,1121.364],[490,-554.145,1120.448],[491,-566.786,1118.947],[492,-581.492,1116.221],[493,-597.773,1112.581],[494,-609.607,1109.438],[495,-601.511,1090.937],[496,-593.963,1090.948],[497,-573.285,1089.746],[498,-543.702,1079.758]]],[[[483,-538.299,-1.908],[484,-527.297,-7.21],[485,-513.295,-13.232],[486,-507.701,-17.116],[487,-510.676,-22.815],[488,-514.481,-26.088],[489,-517.763,-26.967],[490,-522.976,-24.279],[491,-531.309,-16.085],[492,-540.481,-5.446],[493,-551.022,5.697],[494,-557.774,15.132],[495,-555.228,21.602],[496,-546.17,23.687],[497,-529.767,18.718],[498,-506.116,18.155]]]]},{"line":2,"index":6,"letter":"t","lo":511,"hi":536,"readings":[[24.33,0.145,254,147.65,0.45221135098962856],[24.77,0.162,254,149.87,0.461514198457356],[25.72,0.794,253,150.45,0.4817037220897285],[26.86,1.321,260,183.29,0.5064833780180863],[27.95,2.131,259,185.11,0.5305207550663488],[28.93,1.956,259,186.72,0.5526864375235611],[29.8,1.834,260,184.67,0.5726046738504302],[30.38,0.929,260,179.3,0.5863147730781406],[30.73,0.488,259,172.15,0.5944396096336795],[30.98,0.327,259,162.79,0.6004782188397686],[30.88,0.292,259,152.27,0.5979387234866617],[30.38,0.57,260,138.95,0.5863130365005489],[30.81,0.735,261,122.03,0.5962439095981348],[30.85,0.247,258,118.53,0.5973600896031209],[30.58,0.16,268,128.81,0.5908764147284818],[30.2,0.137,271,142.43,0.5819955409870278],[30.07,0.145,269,150.55,0.5790108465879951],[30.11,0.136,265,155.68,0.5798911287393081],[29.83,0.139,260,162.49,0.5734794804660049],[29.05,0.135,255,172.1,0.5554855172902075],[28.66,0.155,252,174.48,0.5466365754172102],[28.47,0.141,250,172.79,0.5423153142296157],[27.61,0.15,253,174.71,0.5230149651187044],[27.03,0.309,257,165.21,0.5102920244733145],[28.05,0.754,194,139.8,0.5328430332153465],[29.38,0.422,265,121.28,0.5630636211488721]],"paths":[[[[511,-448.527,-98.732],[512,-452.676,-89.509],[513,-456.621,-68.986],[514,-458.729,-43.615],[515,-461.978,-19.276],[516,-463.849,3.177],[517,-460.933,23.775],[518,-454.206,38.429],[519,-445.773,47.59],[520,-435.079,54.883],[521,-424.097,53.55],[522,-411.018,43.269],[523,-391.885,55.447]],[[532,-441.844,6.019],[533,-443.682,-13.93],[534,-433.043,-25.789],[535,-406.741,0.3],[536,-386.218,33.4]]],[[[511,-447.901,-97.348],[512,-451.914,-87.859],[513,-455.792,-67.265],[514,-457.905,-41.99],[515,-461.02,-17.472],[516,-462.766,5.137],[517,-459.972,25.454],[518,-453.614,39.438],[519,-445.692,47.725],[520,-435.678,53.885],[521,-425.446,51.294],[522,-413.265,39.436],[523,-395.391,49.566]],[[532,-440.678,8.17],[533,-442.419,-11.517],[534,-432.382,-24.494],[535,-407.696,-1.492],[536,-388.507,29.333]]],[[[511,-449.987,-101.962],[512,-454.453,-93.36],[513,-458.554,-73.0],[514,-460.649,-47.408],[515,-464.211,-23.487],[516,-466.377,-1.396],[517,-463.176,19.859],[518,-455.586,36.074],[519,-445.961,47.273],[520,-433.68,57.212],[521,-420.95,58.813],[522,-405.774,52.212],[523,-383.703,69.169]],[[532,-444.565,1.002],[533,-446.627,-19.562],[534,-434.585,-28.81],[535,-404.513,4.482],[536,-380.875,42.889]]],[[[511,-449.674,-101.27],[512,-454.072,-92.534],[513,-458.14,-72.14],[514,-460.238,-46.595],[515,-463.733,-22.585],[516,-465.835,-0.416],[517,-462.695,20.698],[518,-455.291,36.579],[519,-445.92,47.341],[520,-433.98,56.713],[521,-421.624,57.685],[522,-406.898,50.296],[523,-385.456,66.229]],[[532,-443.982,2.077],[533,-445.996,-18.355],[534,-434.254,-28.163],[535,-404.991,3.586],[536,-382.02,40.855]]],[[[511,-322.416,856.468],[512,-327.625,855.162],[513,-335.486,854.126],[514,-335.732,837.383],[515,-344.574,834.588],[516,-351.981,831.026],[517,-354.993,827.821],[518,-353.236,825.971],[519,-348.563,825.49],[520,-341.36,825.656],[521,-330.057,825.788],[522,-311.558,823.707],[523,-297.119,822.227]],[[532,-343.999,848.633],[533,-338.266,847.45],[534,-321.12,841.532],[535,-297.69,830.115],[536,-285.052,822.004]]],[[[511,-384.222,993.142],[512,-390.481,991.358],[513,-400.583,989.265],[514,-403.507,971.198],[515,-414.872,967.096],[516,-424.539,962.309],[517,-429.529,957.992],[518,-429.104,955.37],[519,-425.209,954.429],[520,-418.58,954.253],[521,-407.036,954.529],[522,-387.426,953.105],[523,-373.937,951.063]],[[532,-415.507,980.491],[533,-407.784,980.369],[534,-389.3,975.142],[535,-368.228,962.495],[536,-358.647,952.709]]],[[[511,-446.028,1129.817],[512,-453.337,1127.553],[513,-465.68,1124.403],[514,-471.283,1105.014],[515,-485.17,1099.603],[516,-497.098,1093.592],[517,-504.065,1088.162],[518,-504.972,1084.769],[519,-501.856,1083.368],[520,-495.8,1082.849],[521,-484.015,1083.269],[522,-463.294,1082.504],[523,-450.755,1079.9]],[[532,-487.016,1112.349],[533,-477.302,1113.287],[534,-457.48,1108.751],[535,-438.766,1094.875],[536,-432.242,1083.414]]],[[[511,-417.74,-37.262],[512,-423.718,-33.375],[513,-431.8,-24.07],[514,-439.613,-12.485],[515,-448.917,-1.269],[516,-456.963,9.026],[517,-460.322,18.23],[518,-458.567,24.379],[519,-453.605,27.801],[520,-445.893,30.262],[521,-435.104,28.53],[522,-419.396,22.367],[523,-404.841,27.105]],[[532,-439.77,4.77],[533,-435.637,-3.624],[534,-421.683,-8.601],[535,-401.971,4.178],[536,-390.399,20.9]]]]},{"line":2,"index":7,"letter":"y","lo":548,"hi":572,"readings":[[23.24,0.135,284,133.2,0.42937658136614587],[24.08,0.462,281,137.51,0.4469028918305146],[25.07,1.047,280,142.64,0.46774993349588656],[26.13,1.348,282,143.77,0.4904602559303799],[26.95,1.073,278,136.05,0.5083891212313056],[26.8,0.553,262,121.23,0.505192657771919],[25.66,0.767,247,105.59,0.48037001474489105],[24.54,1.314,247,94.77,0.4565430692668016],[23.33,1.399,258,90.7,0.43134367699603793],[22.27,1.294,267,93.54,0.40960176916938706],[21.68,1.065,278,99.35,0.39761453892175447],[21.33,0.275,280,103.79,0.39056976259332776],[21.03,0.146,281,109.36,0.3844406877337555],[21.36,0.156,276,113.37,0.39105549831989594],[21.87,0.989,274,117.94,0.4013482332957655],[22.48,1.222,261,124.88,0.4138923157087978],[23.07,2.046,247,137.51,0.42582048093637237],[24.78,3.48,213,159.19,0.4615903263874533],[27.01,4.715,157,188.99,0.5097957991929468],[28.33,4.777,213,218.44,0.5390185326804214],[28.26,3.984,227,238.92,0.537558387865579],[28.57,3.099,237,238.54,0.5444444098687777],[27.77,2.406,223,218.88,0.5264906168485692],[25.09,1.917,137,186.2,0.46819711290521837],[21.22,2.204,14,140.02,0.3883482191901521]],"paths":[[[[548,-353.998,-26.18],[549,-360.673,-8.795],[550,-367.807,11.886],[551,-369.874,34.949],[552,-361.614,54.193],[553,-345.956,52.706],[554,-329.238,29.223],[555,-316.497,6.182],[556,-309.569,-19.07],[557,-309.215,-41.618],[558,-313.044,-54.558],[559,-316.223,-62.286],[560,-320.682,-69.214],[561,-326.354,-62.939],[562,-333.263,-52.975],[563,-342.843,-40.996],[564,-358.012,-30.328],[565,-384.854,3.607],[566,-417.76,49.277],[567,-447.66,75.599],[568,-469.572,71.649],[569,-468.631,78.73],[570,-448.926,62.746],[571,-413.843,7.115],[572,-353.649,-68.902]]],[[[548,-354.524,-27.405],[549,-361.001,-9.529],[550,-367.877,11.735],[551,-369.898,34.9],[552,-362.125,53.187],[553,-347.36,49.927],[554,-331.455,24.608],[555,-319.18,0.304],[556,-312.298,-25.399],[557,-311.655,-47.576],[558,-315.129,-59.803],[559,-318.06,-66.988],[560,-322.23,-73.24],[561,-327.744,-66.493],[562,-334.475,-55.994],[563,-343.755,-43.199],[564,-358.312,-31.033],[565,-384.002,5.453],[566,-415.035,54.622],[567,-442.9,84.429],[568,-463.502,82.94],[569,-462.515,89.964],[570,-444.238,71.651],[571,-411.467,12.192],[572,-353.786,-69.254]]],[[[548,-352.77,-23.319],[549,-359.907,-7.082],[550,-367.643,12.236],[551,-369.817,35.065],[552,-360.422,56.538],[553,-342.681,59.189],[554,-324.065,39.992],[555,-310.236,19.895],[556,-303.199,-4.303],[557,-303.52,-27.716],[558,-308.178,-42.321],[559,-311.938,-51.314],[560,-317.071,-59.82],[561,-323.112,-54.647],[562,-330.436,-45.93],[563,-340.715,-35.854],[564,-357.313,-28.685],[565,-386.841,-0.698],[566,-424.118,36.804],[567,-458.766,54.993],[568,-483.734,45.303],[569,-482.902,52.517],[570,-459.866,41.967],[571,-419.389,-4.73],[572,-353.33,-68.079]]],[[[548,-353.033,-23.932],[549,-360.071,-7.449],[550,-367.678,12.161],[551,-369.829,35.04],[552,-360.678,56.035],[553,-343.383,57.8],[554,-325.174,37.684],[555,-311.578,16.957],[556,-304.564,-7.468],[557,-304.741,-30.695],[558,-309.22,-44.943],[559,-312.856,-53.665],[560,-317.845,-61.833],[561,-323.807,-56.424],[562,-331.042,-47.44],[563,-341.171,-36.956],[564,-357.463,-29.037],[565,-386.416,0.225],[566,-422.756,39.477],[567,-456.386,59.409],[568,-480.699,50.949],[569,-479.844,58.134],[570,-457.522,46.42],[571,-418.201,-2.192],[572,-353.398,-68.256]]],[[[548,-244.057,804.209],[549,-253.928,804.018],[550,-265.244,802.922],[551,-272.627,800.85],[552,-270.221,800.114],[553,-258.149,807.562],[554,-247.763,835.244],[555,-236.088,851.769],[556,-225.181,857.508],[557,-214.264,843.883],[558,-209.581,828.428],[559,-202.279,804.625],[560,-202.907,796.935],[561,-207.397,792.82],[562,-213.282,788.107],[563,-221.28,781.366],[564,-234.004,773.182],[565,-261.259,762.71],[566,-299.556,752.935],[567,-333.741,747.134],[568,-353.469,746.447],[569,-356.268,748.966],[570,-333.992,753.029],[571,-285.345,752.508],[572,-214.388,744.38]]],[[[548,-303.239,942.041],[549,-315.13,940.964],[550,-328.797,938.793],[551,-338.679,935.524],[552,-338.199,933.827],[553,-325.786,941.447],[554,-312.713,970.453],[555,-298.384,988.221],[556,-284.591,995.241],[557,-271.12,982.69],[558,-265.003,967.814],[559,-256.85,944.346],[560,-256.732,936.945],[561,-262.026,932.518],[562,-269.152,927.314],[563,-278.645,919.964],[564,-292.771,911.191],[565,-324.123,898.901],[566,-367.683,886.572],[567,-404.913,879.174],[568,-424.492,878.567],[569,-427.993,880.706],[570,-403.872,885.757],[571,-348.948,888.356],[572,-268.689,884.206]]],[[[548,-362.42,1079.872],[549,-376.332,1077.911],[550,-392.351,1074.664],[551,-404.731,1070.198],[552,-406.177,1067.539],[553,-393.424,1075.331],[554,-377.663,1105.662],[555,-360.68,1124.673],[556,-344.001,1132.974],[557,-327.975,1121.498],[558,-320.425,1107.2],[559,-311.421,1084.067],[560,-310.558,1076.955],[561,-316.656,1072.216],[562,-325.023,1066.52],[563,-336.009,1058.562],[564,-351.538,1049.2],[565,-386.988,1035.092],[566,-435.811,1020.208],[567,-476.085,1011.214],[568,-495.514,1010.688],[569,-499.719,1012.447],[570,-473.752,1018.485],[571,-412.552,1024.204],[572,-322.99,1024.032]]],[[[548,-350.015,-20.982],[549,-359.27,-9.733],[550,-369.931,3.267],[551,-376.528,17.306],[552,-372.309,29.08],[553,-355.147,30.436],[554,-331.16,21.146],[555,-311.732,12.541],[556,-298.091,3.461],[557,-291.996,-3.658],[558,-291.975,-5.648],[559,-292.215,-4.894],[560,-293.812,-3.396],[561,-298.281,4.774],[562,-304.309,15.09],[563,-313.078,26.843],[564,-326.927,38.597],[565,-355.755,62.572],[566,-393.365,93.051],[567,-424.598,114.306],[568,-441.142,120.459],[569,-437.957,130.994],[570,-411.75,129.28],[571,-364.922,107.526],[572,-296.151,75.079]]]]}];
+let current=4, frame=265, timer=null, playback=null;
+const audio=$('wave'), slider=$('scrub');
+function setup(){
+  for(let i of [1,2]){
+    const row=document.createElement('div');
+    const label=document.createElement('span');label.textContent='Line '+i;row.appendChild(label)
+    groups.forEach((g,j)=>{
+      if(g.line!==i)return;
+      const b=document.createElement('button');b.textContent=g.letter;
+      b.setAttribute('aria-label','Line '+i+', gesture '+g.index+', '+g.letter);
+      b.onclick=()=>{halt();current=j;frame=g.hi;draw()};row.appendChild(b)
+    });$('choices').appendChild(row)
+  }
+}
+function halt(){
+  clearInterval(timer);timer=null;$('run').textContent='Replay at ⅕ speed';
+  clearInterval(playback);playback=null;audio.pause();$('listen').textContent='Hear this gesture'
+}
+function line(points,colour,width){
+  return points.length>1?'<polyline points="'+points.map(d=>d.join(',')).join(' ')+'" fill="none" stroke="'+colour+'" stroke-width="'+width+'" stroke-linejoin="round" stroke-linecap="round"/>':'';
+}
+function draw(){
+ const g=groups[current],a=g.lo,b=g.hi;
+ document.querySelectorAll('#choices button').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===current)))
+ slider.min=a;slider.max=b;slider.value=frame;
+ $('prev').disabled=frame===a;$('next').disabled=frame===b;
+ $('limits').textContent='Line '+g.line+'  ·  '+g.letter+'  ·  frames '+a+'–'+b;
+ const curves=g.paths[$('model').selectedIndex],pts=curves.flat();
+ const xs=pts.map(p=>p[1]),ys=pts.map(p=>p[2]);
+ const mid=v=>(Math.max(...v)+Math.min(...v))/2;
+ const size=v=>Math.max(...v)-Math.min(...v);
+ const scale=Math.min(273/size(xs),174/size(ys));
+ const map=p=>[165+scale*(p[1]-mid(xs)),113+scale*(p[2]-mid(ys))];
+ let svg='';
+ for(const segment of curves){
+   svg+=line(segment.map(map),'#d6dfdc',4)
+   svg+=line(segment.filter(p=>p[0]<=frame).map(map),'#096f66',4)
+   for(const p of segment){
+     const [x,y]=map(p)
+     svg+='<circle cx="'+x+'" cy="'+y+'" r="'+(p[0]===frame?6.3:1.9)+'" fill="'+(p[0]===frame?'#cb4a28':'#548e8b')+'"/>';
+   }
+ }
+ $('path').innerHTML=svg;
+ const [deg,amp,n,x,s]=g.readings[frame-a];
+ const ruler=$('ruler');
+ ruler.setAttribute('x1',x-470*s);ruler.setAttribute('y1',0);
+ ruler.setAttribute('x2',x+260*s);ruler.setAttribute('y2',730);
+ $('crossing').setAttribute('cx',x);
+ $('stats').textContent='Tilt '+deg.toFixed(1)+'°  ·  Scratch '+amp.toFixed(2)+'  ·  '+n+' stripe samples';
+ $('progress').textContent='Frame '+frame+'  ·  '+(frame/30).toFixed(2)+' s'+(pts.some(p=>p[0]===frame)?'':'  ·  gap');
+}
+
+$('model').onchange=draw;
+slider.oninput=()=>{halt();frame=Number(slider.value);draw()};
+$('prev').onclick=()=>{halt();frame=Math.max(frame-1,groups[current].lo);draw()};
+$('next').onclick=()=>{halt();frame=Math.min(frame+1,groups[current].hi);draw()};
+$('run').onclick=()=>{
+ const running=timer!==null;halt();if(running)return;
+ frame=groups[current].lo;draw();$('run').textContent='Pause';
+ timer=setInterval(()=>{if(frame<groups[current].hi){frame++;draw()}else halt()},1000/6)
+};
+$('listen').onclick=()=>{
+ const listening=playback!==null;halt();if(listening)return;
+ const g=groups[current],from=Math.max(0,g.lo/30-.1),to=(g.hi+1)/30+.1;
+ audio.currentTime=from;audio.play().catch(()=>{halt();$('listen').textContent='Audio unavailable'});
+ $('listen').textContent='Stop audio';playback=setInterval(()=>{if(audio.currentTime>=to||audio.ended)halt()},10)
+};
+setup();draw();
+</script></body></html>

@@ -1,0 +1,96 @@
+131
+#####################XX;:....:xxXXx;.                   :x#####X;.          .:;xXX##XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+xxxxxxxxxx;;;;;:::..        .;xxxx;:                    .x#####x:            ..:::::::::;;;;;;;;;;;;;;;;;xxxxxXXXXXXXXXXX
+XXXXXXXXXXXXxxxxxxxxxxx;;;;::;;;;::.                    .;X###Xx;.            ....:::::::::;;;;;;;;;;xxxxxxxxxxxxxxxxxXXX
+134
+###############################XXx;;:.                 .:xX###Xx;.               .:;xX###################################
+XXXXxxxxxxxxxxxx;;;;;::..      .::::..                  .x####Xx:                .:::::::::::::::::::::::::;;;;;;;;;;;;;;
+####XXXXXXXXXXXXXXxxxxxxxxxxxxx;;;;:::..                 :X##XXx:.               ..::::..       .........::::::::::;;;;;;
+140
+####################################X;:.                .;X####x:.                  .;xxxxxxxxX##########################
+XXXXXXXXXXXXXxxxxxx;;;:::..                             :xX#XXx;.                   .;;x;;;;:;;;;;;;;;;;;;;;::::::::::;;;
+####XXXXXXXXXXXXXXXXXXXXxxxxxxxxxxxx;;;::...            .;xXXXx;:.                  .:;xx;;:.............................
+146
+#################################XX;::.                 :x#%%%#X:.                .:;xX##################################
+XXXXXXXXXxxxxxxxxxx;;;;::..     ..:...                  :x####Xx:.                .:;;;;;:::::::::::::::::::::::;;;;;;;;;
+xxxxxxXXXXXXXXXXXXXXXXXXxxxxxxxxxxxx;;;;;::...          .;X###Xx;.                 .:;;;::.   ..........::::::::;;;;;;;;;
+151
+###############################XXXx;;::..          ..::;;;;;;;;;;::..          ...:::;xxxXXX#############################
+XXXXXXXXXxxxxxxxxxx;;;;:::.........                 ..::;;;;;;;;::..            ...:::::;;;;;;;::::::::::::::::::::::::::
+####XXXXXXXXXXXXXXXXxxxxxxxxxxxxx;;;;::::..          ..:;;;;;;;;::..             ....:::::::.....       .................
+155
+###################################XXx;:.             .:;xxXXXxx;:.                .::;;;;;;xxxXX########################
+XXXXXXXXXXXXXXxxxxx;;;:::...                          .:;;xxxx;;:.                 .:::;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+####XXXXXXXXXXXXXXXXXxxxxxxxxxxxx;;;;::...            .::;;;x;;;:..                ..:::::::::...........................
+168
+##################################XX;:.                 :x#####X;.                .:;xxXX################################
+XXXXXXXXXXXxxxxxxxxxx;;;;::............                .:xX###X;:.                .:;;;;;;;;;;;;;;::::::::::::::::::::::;
+####XXXXXXXXXXXXXXXxxxxxxxxxxxxxxx;;;;:::...            :;X##XX;:.                 .:;;;::::.............................
+186
+###################################Xx;.                 :x#####X;.                 .:;;xxxxXX############################
+XXXXXXXXXXXXXXXxxxxxxxx;;::............                .:x####X;.                  .:;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+#####XXXXXXXXXXXXXXXXxxxxxxxxxxxxx;;;::...              :xX##XX;:                   :;;;;;:::::::::::::::::::.....:::::::
+194
+###################################X;:.                 .;X####x:                  .:;;xxXX##############################
+XXXXXXXXXXXXxxxxxxxxx;;;;::..    .....                  :xX##Xx;.                  .:;;;;;:::::::::::::::::::::::::::::::
+######XXXXXXXXXXXXXXxxxxxxxxxxxxxx;;;;:::...            .;XXXXx;.                  .:;::::....                ...........
+200
+###################################X;:.                 .;X####x:                   .;;;xxxXX############################
+XXXXXXXXXXXxxxxxxxxx;;;;;::..   ......                  :xX#XXx;.                   :;;;;;:::::::::::::::::::::::::::::::
+#######XXXXXXXXXXXXXXxxxxxxxxxxxxxxx;;;;:::...          .;xXXXx;:                   .:;;;::........         .............
+207
+####################################X;:.                .;#%%##X:                  .:;;xxXXX#############################
+XXXXXXXXXXXXXXxxxxxxxxxxxx;;;:::::::::.                 .x####X;.                  .:;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+#######XXXXXXXXXXXXXxxxxxxxxxxxxxx;;;;:::...            .;X##XX;.                  .:;;;:::::::::::::::::::::::::::::::::
+211
+#####################################X;:.               :;XX#XXx:.                  .:;;;;;;;;xX#########################
+##XXXXXXXXXXXXXXXXxxxxxxxx;;;::........                 :xXXXXx:.                   .;;;;;:::::;;;;;;;;;;;;;;;;;;;;;;;;;;
+#######XXXXXXXXXXXXXXxxxxxxxxxxxxxx;;;;:::...           .;XXXx;:.                   :;;;;;:..............................
+226
+######################################Xx:               :x#####x:                     :;xxXX;.   ;X#%%%%%%%%%%%%%%%%%%%%%
+###############XXXXXXXXXXXxxxx;;:::......               :xX##XX;.                    .:;xxx;:. ..:;;;xxxxxx;;;;;;;;;;;;;;
+#XXXXXXXXXXXXXXXXXXXXXxxxxxxxxxx;;;;:::..               .;xXXXx;:.                   .:;xxx;;:.  .................:::::::
+236
+####################################Xx;.                .;X###Xx:                     :;xxx;:::;x##%%%%%%%%%%%%%%%%%%%%%%
+#############XXXXXXXXXxxx;;;::.........                 :xXXXXx;.                    .:;;;;::.::;;;;;;;;;;;;;;;;;;;;;;;;;
+XXXXXXXXXXXXXXXXXXXXXxxxxxxxxxx;;;;;:::...               :xXXXx;.                    .:;;;;:.                 ...........
+263
+XXXXXXXX###############################Xx;.             .;X###Xx.                       :xX##Xx.     .;x###############%%
+##############XXXXXXXXXXXXXxxx;;::.....                 .xX##Xx:                       .xXXXX;.      .:;;;;;;;;;xx;;;;;;;
+XXXXXXXXXXXXXXXXXXXXXxxxxxxxxxxxxx;;;;;:::....          .;xXXXx;.                      :xXXXx;.                          
+269
+    .......::::::::;;;;;;;;xxxxxxxxxxxx;;:.            .;xXXXXXx;..                   .:;xxxxx;.    :;xX#################
+####################XXXXXXXXxxxx;:::.....              .;xXXXXx:.                     .:xxxxx;.    ..:;;;;;;;xxxxxxxxxxxx
+XXXXXXXXXXXXXXXXXXXXXXXXxxxxxxxxxxx;;;;;:::...          :;XXXXx;.                     .:xxxxx;..                      ...
+282
+              .........::::::;;;;;;;;;;;;:.           .:;xXXXXXx;.                   ..:;xxxxx;:    .:;XX################
+####################XXXXXXXXXXxxxx;;:::...             :;xxXXxx;.                    ..:;xxxx;.     .::;;;;;xxxxxxxxxxxxx
+XXXXXXXXXXXXXXXXXXXXXXxxxxxxxxxxx;;;;;:::...           .:;xxXxx;:.                    .:;xxxx;:.                    .....
+295
+                               ........::..             .x#####x.                       :xX###x.      .;X################
+######################XXXXXXXXXXxxx;;::...              :x###Xx:                       .;XXXX;.       .:;;;;;xxxxxxxxxxxx
+XXXXXXXXXXXXXXXXXXXXXXXxxxxxxxxxxxxx;;;;:::....         .;XXXXx;.                      .;XXXX;:                    ......
+335
+#################################XXx;::.                .;#%%%#x:               .:xXX##############X######XXXXXXXXXXXXXXX
+XXXXXXXXXXXXXXxxxxxxxxxx;;;;:..  ..::..                 .;X###X;.               .:;;;::::::::::;;;;;;;;;;;xxxxxxxxxxXXXXX
+################XXXXXXXXXXXXXXXXXxxxxxxxxxxxxx;;;;;;:::::;xXXXx;.               .::;;;;:::;;;;;;;;;;;;xxxxxxxxxxXXXXXXXXX
+355
+##################################Xx;;:.                .;X###Xx:                .:;xXXX############################XXXXX
+XXXXXXXXXXXXXXXXXXXXxxxxxx;;;:.........                 .;X#XXx:.                .:;;;;::::::::::::::::;;;;;;;;;;;xxxxxxx
+##############XXXXXXXXXXXXXXXxxxxxxxxxxxxxx;;;;;;;:::....:;xxxx:.                .:;;:::...::::::::::::::;;;;;;;;;;;;;;xx
+385
+##################################%###X;.                ;X###Xx.                  .;xxx;;;;X############################
+#####XXXXXXXXXXXXXXXXXXxxxxxx;;::.......                .;X##Xx:                  .:;xx;;:::::::::::::::::::::::::::::::;
+########XXXXXXXXXXXXXXXXXXxxxxxxxxxxxxxxxx;;;;;;;::::....;xxXx;:                  .:;xx;;:.           .........::::::::::
+415
+####################################%##x;.              .;X###X;.                    :xXXXx:   .xX#%%####################
+####XXXXXXXXXXXXXXXXXXxxxxxx;;;::..                     .;X#XXx:                    .;xxxx;. ....::::::::::..............
+XXXXXXXXXXXXXXXXXXXxxxxxxxxxxxxxxxxxx;;;;;;;;::::...     :xXXx;:                    :;xxx;:..                          ..
+450
+#######################################X;.              .;X####x:                    .;xXXx:.  .xX#%%%%%%%%%%%%%%%%%%%%%%
+#########XXXXXXXXXXXXXXXxxxxx;;;::.....                 :xX##Xx:                    .:xxxx:.....:::::::::::::::::::......
+##XXXXXXXXXXXXXXXXXXxxxxxxxxxxxxxxxxx;;;;;;;;:::::..    .;xXXx;:                    .;xxx;:.                             
+515
+xxxxxxxxxxXXXXXXXX#########################x:           .;X###x.                       .x####x.         :X###############
+##############XXXXXXXXXXXXXXXXxxxxx;;;::...              :xX#Xx.                       :x###x.         .::;;;;;;;;;;;;;;;
+XXXXXXXXXXXxxxxxxxxxxxxxxxxxxxx;;;;;;;;;;;;;::::::..      :xxxx:.                      :xX#Xx:                           
